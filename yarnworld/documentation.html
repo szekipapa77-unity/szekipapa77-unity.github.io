@@ -1,0 +1,345 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yarn World — Developer Guide</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#252139;background:#f6f7fb;font:16px/1.72 "Segoe UI",Arial,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:280px;background:#201b40;color:#fff;padding:32px 24px;overflow:auto}aside b{font:700 25px/1.2 Bahnschrift,Arial,sans-serif;display:block}aside small{color:#63e4ce;display:block;margin:15px 0 24px}nav a{color:#d5d0e5;display:block;text-decoration:none;padding:7px 0;font-size:12px}aside p a{color:#ffac70}main{margin-left:280px;padding:48px 64px;max-width:1370px}header{background:#201b40;color:white;padding:40px;border-radius:12px;border-top:5px solid #63e4ce}header small{color:#63e4ce;text-transform:uppercase;letter-spacing:.14em}h1{font:700 48px/1.1 Bahnschrift,Arial,sans-serif;margin:18px 0}h2{font:700 31px/1.2 Bahnschrift,Arial,sans-serif;margin:10px 0 22px}h3{font:700 20px/1.35 Bahnschrift,Arial,sans-serif;margin:28px 0 10px}header a{color:#ffac70}header img{max-width:100%;margin-top:22px;border-radius:8px}section{background:#fff;border:1px solid #e5e3ed;border-radius:12px;padding:32px;margin-top:25px;scroll-margin-top:20px}.num{display:inline-block;color:#6554a0;font-weight:bold;font-size:14px;letter-spacing:.16em}table{width:100%;border-collapse:collapse;font-size:12px;margin:20px 0;table-layout:fixed}td,th{padding:11px 9px;border-bottom:1px solid #dedbe9;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e9f7f3}td:first-child{width:37%}code{font:12px/1.5 Consolas,monospace;background:#f0eef6;padding:2px 4px;overflow-wrap:anywhere}pre{background:#201b40;color:#f7f5ff;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;color:inherit}a{color:#5e479a}li{margin-bottom:8px}footer{padding:32px 0;color:#716980;font-size:13px}@media(max-width:950px){aside{position:relative;width:auto}aside nav{columns:2}main{margin:0;padding:22px}h1{font-size:36px}header,section{padding:24px}}@media print{body{background:#fff;font-size:9.5pt}aside{display:none}main{margin:0;padding:0;max-width:none}header{border-radius:0;padding:24px;print-color-adjust:exact}h1{font-size:34pt}header img{max-height:170px;width:auto}section{border:0;padding:0;break-before:page;margin:0}h2,h3{break-after:avoid}tr{break-inside:avoid}table{font-size:9px}pre{font-size:8px;line-height:1.25}pre code{font-size:9px;line-height:1.25}a{color:inherit}@page{size:A4;margin:17mm 16mm}}</style><aside><b>Yarn World</b><small>SZEKIPAPA77 / DEVELOPER GUIDE</small><nav><a href="#chapter-1">01 &nbsp; Start here: Yarn World</a><a href="#chapter-2">02 &nbsp; Requirements, installation and first play</a><a href="#chapter-3">03 &nbsp; Folders and exact source map</a><a href="#chapter-4">04 &nbsp; Gameplay, controls and progression</a><a href="#chapter-5">05 &nbsp; Tutorials and all helpers</a><a href="#chapter-6">06 &nbsp; Visual editor: a worked editing session</a><a href="#chapter-7">07 &nbsp; Generation, insertion, replacement and validation</a><a href="#chapter-8">08 &nbsp; Actual level schema and safe identifiers</a><a href="#chapter-9">09 &nbsp; Reskin recipe: exact interface colours</a><a href="#chapter-10">10 &nbsp; Reskin recipe: visible interface text and localization</a><a href="#chapter-11">11 &nbsp; Artwork, fonts, sound and licences</a><a href="#chapter-12">12 &nbsp; Saving, resets and migrations</a><a href="#chapter-13">13 &nbsp; Backend and advertising configuration</a><a href="#chapter-14">14 &nbsp; Android build, signing and release</a><a href="#chapter-15">15 &nbsp; WebGL build and HyperCodeStore hosting</a><a href="#chapter-16">16 &nbsp; Troubleshooting</a><a href="#chapter-17">17 &nbsp; Support and release checklist</a></nav><p><a href="guide.pdf">Download PDF</a></p></aside><main><header><small>Unity 6000.0.62f1 · Complete offline documentation</small><h1>Yarn World<br>Developer Guide</h1><p>Install. Edit. Reskin. Build your release.</p><a href="mailto:szekipapa77@gmail.com">szekipapa77@gmail.com</a><br><img src="cover.png" alt="Yarn World cover"></header><section id="chapter-1"><span class="num">CHAPTER 01</span><h2>Start here: Yarn World</h2><p>Tap a free stitched piece in the picture to unravel it into a skein. Matching order tags take three skeins each; others wait on the peg rail. Fulfil every order before the rail fills. Covered pieces, undyed wool, knots and ribbons introduce different eligibility constraints.</p><p>This is a standalone editable Unity game with 25 authored levels, 4 guided helpers, game-specific authoring/generation and local saves. The publisher-owned Szekipapa77Ads adapter is included, with no external provider SDK binaries, HLK, IAP or remote backend in this edition.</p></section><section id="chapter-2"><span class="num">CHAPTER 02</span><h2>Requirements, installation and first play</h2><ol><li>Install Unity 6000.0.62f1 with matching Android SDK/NDK/OpenJDK and WebGL modules in Unity Hub. Retain URP 17.0.4, Unity UI 2.0.0, Input System 1.14.2 and the supplied standard modules, including screen capture and Android JNI.</li><li>Extract the complete standalone project to a short writable path. Keep Assets/Packages/ProjectSettings together, open it with the matching editor and wait for import. Fix the first Console error before continuing.</li><li>For native .unitypackage import, use a matching URP project and import every supplied entry. Retain the private game Kit and actual backend layer. Keep the WebGLTemplates special folder at Assets/WebGLTemplates/Szekipapa77.</li><li>Run Tools &gt; Szekipapa77 &gt; Yarn World&gt; Setup. Check Graphics and every Quality URP assignment, and Active Input Handling=Both. The game uses classic pointer input.</li><li>Open <code>Assets/Szekipapa77YarnWorld/Games/YarnWorld/Scenes/YarnWorld_Mobile.unity</code> and press Play. Follow its opening card/tutorial, then use the actual controls described in the next chapter.</li><li>Stop Play, open <code>Assets/Szekipapa77YarnWorld/Games/YarnWorld/Scenes/YarnWorld_WebGL.unity</code> and repeat in landscape. Preserve all .meta GUIDs and the exact resource basenames.</li></ol></section><section id="chapter-3"><span class="num">CHAPTER 03</span><h2>Folders and exact source map</h2><p>All game-relative paths start at <code>Assets/Szekipapa77YarnWorld/Games/YarnWorld</code>. Runtime UI is constructed in game code; editing an unrelated static Canvas is insufficient. Scripts owns rules/views/HUD, Editor owns authoring, Kit is required game support and Resources/yarnworld owns gameplay data and media. Backend settings: <code>Assets/Szekipapa77YarnWorld/Szekipapa77Ads/Resources/AdsSettings.asset</code>.</p><table><thead><tr><th>Source file</th><th>Purpose/source heading</th></tr></thead><tbody><tr><td>PublisherNamespaceMarker.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>YarnWorldGame.Hud.cs</td><td>Game runtime partial</td></tr><tr><td>YarnWorldGame.View.cs</td><td>Rendering: the hoop (one knit texture redrawn per move), marks (knots, ribbons, undyed &quot;?&quot;), order tags, the peg rail, / the basket and the skein flights. The view follows the model through an event queue so animations never desync.</td></tr><tr><td>YarnWorldGame.cs</td><td>Yarn World: tap a free piece of the stitched picture to unravel it into a skein. Skeins fill matching order tags (3 each); / the rest wait on the peg rail. Ship every order before the rail fills up. / This file: level flow, input, rules glue, boosters and test hooks. YarnWorldGame.View.cs draws the hoop, tags, rail and / flights; YarnWorldGame.Hud.cs builds the two layouts, popups, the tutorial and the guided booster uses.</td></tr><tr><td>YwArt.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>YwCore.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>YwGen.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>YwLevels.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>YwSfx.cs</td><td>Sound event names → files in Resources/yarnworld/Sfx/ (variants &quot;name_2&quot;, &quot;name_3&quot; play at random). / &quot;click&quot; also overrides the kit synth for every button press.</td></tr></tbody></table><p>Customer Setup/build/package tools are Kit/Editor/HzTools.cs. Keep the game-specific Kit and backend references; other standalone games should be integrated deliberately rather than copying overlapping Kit classes into the same project.</p></section><section id="chapter-4"><span class="num">CHAPTER 04</span><h2>Gameplay, controls and progression</h2><p>Tap a free stitched piece in the picture to unravel it into a skein. Matching order tags take three skeins each; others wait on the peg rail. Fulfil every order before the rail fills. Covered pieces, undyed wool, knots and ribbons introduce different eligibility constraints.</p><p>Read the current level goal/limits and first-time hint; the win/fail condition is specific to this game. Complete the guided opening, an ordinary level, retry/failure, helper use and a save/relaunch. Curated content count refers only to the actual levels array, not dictionary words, helper catalogues or extra data libraries. pieces contains layered cell groups and colour IDs. orders is an ordered list of colour requests; slots counts active tags and pegs controls waiting capacity. mystery, knot and link alter piece eligibility. A cosmetic name change must not renumber colour IDs or break the order distribution.</p><table><thead><tr><th>Actual gameplay-model entry point</th><th>Current continuation/loading implementation</th></tr></thead><tbody></tbody></table></section><section id="chapter-5"><span class="num">CHAPTER 05</span><h2>Tutorials and all helpers</h2><p>Follow the authored first-level guidance and each new helper announcement/guided use. The table gives the actual per-game catalogue, including free-charge counts rather than an assumed shared default. Activating a targeted helper only arms it: perform its required target action and check the effect. An ordinary use and a guided free use can consume charges differently.</p><table><thead><tr><th>Helper</th><th>Unlock</th><th>Free charges</th><th>Actual effect</th></tr></thead><tbody><tr><td>Extra Peg</td><td>3</td><td>2</td><td>Adds one more peg to the rail
+for this picture.</td></tr><tr><td>Lantern</td><td>6</td><td>2</td><td>Lights up a piece that keeps
+the picture solvable.</td></tr><tr><td>Tidy Basket</td><td>10</td><td>2</td><td>Clears the rail into a basket.
+Waiting skeins ship by themselves
+when their order comes.</td></tr><tr><td>Snip</td><td>15</td><td>1</td><td>Tap Snip, then ANY piece -
+even covered or knotted.
+It unravels at once.</td></tr></tbody></table><p>Exact catalogue/effect sources: YarnWorldGame.cs. Unlocks and ordinary charge/refill logic live in the game source. Out-of-charge ad actions must wait for the actual success callback. Reset only an isolated test save when replaying the entire tutorial sequence.</p></section><section id="chapter-6"><span class="num">CHAPTER 06</span><h2>Visual editor: a worked editing session</h2><ol><li>Stop Play and back up <code>Assets/Szekipapa77YarnWorld/Games/YarnWorld/Resources/yarnworld/Levels/levels.json</code>. Open Tools &gt; Szekipapa77 &gt; Yarn World&gt; Level Editor.</li><li>Select an ordinary early entry, duplicate it with the actual Dup/Duplicate control, and edit the visible name/title where available. Preserve the original guided opening.</li><li>Apply this game-specific example: Duplicate an ordinary picture, rename it, and raise its pegs field by one within the editor range for a more forgiving rail. Keep piece colours, layers, cells and order counts consistent; validate before playing the new picture.</li><li>Use the exact controls in the table below, validate the edited entry, resolve every issue, Save explicitly and stop/restart Play before testing the correct index.</li><li>Check the result in portrait and landscape, including completion/retry. Generator or painter changes are not necessarily saved until Save is pressed; inspect the editor dirty marker.</li></ol><table><thead><tr><th>Current editor location</th><th>Exact control</th></tr></thead><tbody><tr><td>Editor/YarnWorldLevelEditor.cs:110</td><td>if (GUILayout.Button(Dirty ? &quot;Save *&quot; : &quot;Save&quot;, EditorStyles.toolbarButton, GUILayout.Width(70))) Save();</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:111</td><td>if (GUILayout.Button(&quot;Reload&quot;, EditorStyles.toolbarButton, GUILayout.Width(60)) &amp;&amp; (!Dirty || EditorUtility.DisplayDialog(&quot;Reload&quot;, &quot;Discard unsaved changes?&quot;, &quot;Discard&quot;, &quot;Cancel&quot;))) Load();</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:114</td><td>if (GUILayout.Button(&quot;Validate&quot;, EditorStyles.toolbarButton, GUILayout.Width(70)) &amp;&amp; Cur != null) ValidateOne(_sel);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:115</td><td>if (GUILayout.Button(&quot;Validate All&quot;, EditorStyles.toolbarButton, GUILayout.Width(85))) ValidateAll();</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:118</td><td>if (GUILayout.Button(new GUIContent(&quot;Play this level&quot;, &quot;Optional quick test: saves, opens the WebGL scene at this level and enters Play mode. Editing never needs it.&quot;), EditorStyles.toolbarButton, GUILayout.Width(100)) &amp;&amp; Cur != null) Play(_sel + 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:146</td><td>if (GUILayout.Button(&quot;Add&quot;))</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:151</td><td>if (GUILayout.Button(&quot;Dup&quot;) &amp;&amp; Cur != null) { var c = Cur.Clone(); c.name += &quot; copy&quot;; Insert(_sel + 1, c); }</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:152</td><td>if (GUILayout.Button(&quot;Del&quot;) &amp;&amp; Cur != null &amp;&amp; EditorUtility.DisplayDialog(&quot;Delete&quot;, $&quot;Delete level {_sel + 1} &#x27;{Cur.name}&#x27;?&quot;, &quot;Delete&quot;, &quot;Cancel&quot;))</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:156</td><td>if (GUILayout.Button(&quot;Up&quot;) &amp;&amp; _sel &gt; 0) Move(-1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:157</td><td>if (GUILayout.Button(&quot;Down&quot;) &amp;&amp; _sel &lt; _file.levels.Length - 1) Move(1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:186</td><td>EditorGUILayout.LabelField($&quot;Level {_sel + 1}&quot;, EditorStyles.boldLabel);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:188</td><td>l.name = EditorGUILayout.TextField(&quot;Name&quot;, l.name);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:190</td><td>l.motif = YwGen.MotifIds[EditorGUILayout.Popup(&quot;Motif&quot;, mi, YwGen.MotifIds, GUILayout.Width(300))];</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:192</td><td>l.hint = EditorGUILayout.TextField(new GUIContent(&quot;First-time hint&quot;, &quot;Shown on the level card (introduce new things here)&quot;), l.hint);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:194</td><td>l.slots = EditorGUILayout.IntSlider(new GUIContent(&quot;Order tags&quot;, &quot;Tags open at once&quot;), l.slots, 1, YwBoard.MaxSlots);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:195</td><td>l.pegs = EditorGUILayout.IntSlider(new GUIContent(&quot;Pegs&quot;, &quot;Room on the waiting rail&quot;), l.pegs, 1, YwBoard.MaxPegs - 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:198</td><td>l.difficulty = EditorGUILayout.Slider(&quot;Design difficulty&quot;, l.difficulty, 0, 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:199</td><td>l.breather = EditorGUILayout.ToggleLeft(&quot;Breather&quot;, l.breather, GUILayout.Width(80));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:204</td><td>_regenSeed = EditorGUILayout.IntField(&quot;Seed&quot;, _regenSeed, GUILayout.Width(220));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:205</td><td>if (GUILayout.Button(new GUIContent(&quot;Re-cut motif&quot;, &quot;Rebuild pieces from the motif with YwGen (plies, colours, features, orders, pegs)&quot;), GUILayout.Width(100)))</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:210</td><td>if (GUILayout.Button(new GUIContent(&quot;Rebuild orders&quot;, &quot;Natural order queue from a plausible unravel order&quot;), GUILayout.Width(105))) { YwGen.RebuildOrders(l, _regenSeed++); Changed(); }</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:211</td><td>if (GUILayout.Button(new GUIContent(&quot;Tune orders + pegs&quot;, &quot;Shuffle the queue and set pegs for the design difficulty (validated)&quot;), GUILayout.Width(130))) { YwGen.Retune(l, l.difficulty, l.breather, _regenSeed++); Changed(); }</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:218</td><td>EditorGUILayout.LabelField($&quot;Pieces {skeins}   Plies {l.MaxLayer + 1}   Colours {l.ColorCount()}   Orders {l.orders.Length} (x3 = {l.orders.Length * 3})   Undyed {l.Count(x =&gt; x.mystery)}   Knots {l.Count(x =&gt; x.knot &gt; 0)}   Ribbons {l.Count(x =&gt; x.link &gt;= 0) / 2}   Min pegs {(l.pegsMin &gt;= 0 ? l.pegsMin.ToString(CultureInfo.InvariantCulture) : &quot;?&quot;)}&quot;, EditorStyles.miniBoldLabel);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:252</td><td>_showAbove = EditorGUILayout.ToggleLeft(&quot;Show plies above (faded)&quot;, _showAbove, GUILayout.Width(180));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:253</td><td>_showOrder = EditorGUILayout.ToggleLeft(&quot;Show solution order&quot;, _showOrder, GUILayout.Width(150));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:265</td><td>if (_brush == Brush.Knot) _knotValue = EditorGUILayout.IntSlider(&quot;Knot count&quot;, _knotValue, 1, 40);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:450</td><td>EditorGUILayout.LabelField(&quot;Order queue (3 skeins each, left = first). Click a swatch to recolour it with the chosen colour, right-click removes it.&quot;, EditorStyles.miniBoldLabel);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:469</td><td>if (GUILayout.Button(&quot;Add order (chosen colour)&quot;, GUILayout.Width(170))) { var list = l.orders.ToList(); list.Add(_color); l.orders = list.ToArray(); Changed(); }</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:482</td><td>EditorGUILayout.LabelField(&quot;Difficulty curve (validated score; blue = breather, red = unsolvable). Click a bar to select.&quot;, EditorStyles.miniBoldLabel);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:504</td><td>_showGen = EditorGUILayout.Foldout(_showGen, &quot;Auto Generate (seeded, solver-validated, same YwGen code as the runtime)&quot;, true);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:507</td><td>_genCount = Mathf.Clamp(EditorGUILayout.IntField(&quot;Count&quot;, _genCount), 1, 100);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:508</td><td>_genStart = Mathf.Max(1, EditorGUILayout.IntField(&quot;Start at level #&quot;, _genStart));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:509</td><td>_genSeed = EditorGUILayout.IntField(&quot;Seed&quot;, _genSeed);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:512</td><td>_genFrom = EditorGUILayout.Slider(&quot;Start difficulty&quot;, _genFrom, 0, 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:513</td><td>_genTo = EditorGUILayout.Slider(&quot;End difficulty&quot;, _genTo, 0, 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:516</td><td>_genBreather = EditorGUILayout.IntSlider(&quot;Breather every&quot;, _genBreather, 0, 8);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:517</td><td>_genReplace = EditorGUILayout.ToggleLeft(&quot;Replace that range (else insert)&quot;, _genReplace);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:520</td><td>_genPlies = EditorGUILayout.IntSlider(&quot;Plies&quot;, _genPlies, 2, 3);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:521</td><td>_genColors = EditorGUILayout.IntSlider(&quot;Colours&quot;, _genColors, 3, 9);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:522</td><td>_genSlots = EditorGUILayout.IntSlider(&quot;Order tags&quot;, _genSlots, 2, 4);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:525</td><td>_genMystery = EditorGUILayout.ToggleLeft(&quot;Undyed wool&quot;, _genMystery, GUILayout.Width(110));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:526</td><td>_genKnots = EditorGUILayout.ToggleLeft(&quot;Knots&quot;, _genKnots, GUILayout.Width(70));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:527</td><td>_genRibbons = EditorGUILayout.ToggleLeft(&quot;Ribbons&quot;, _genRibbons, GUILayout.Width(80));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:538</td><td>if (GUILayout.Button($&quot;Generate {_genCount} level(s)&quot;, GUILayout.Height(26))) Generate();</td></tr></tbody></table></section><section id="chapter-7"><span class="num">CHAPTER 07</span><h2>Generation, insertion, replacement and validation</h2><p>Replace OFF inserts at the chosen 1-based start index and shifts later records. ON removes the overlapping requested/generated range then inserts the new records. A start after the existing bank clamps to the end. Review the actual removal count when cancelling partway.</p><p>Worked extension: back up the bank and generate a small trailing set of 3 entries with a reproducible seed such as 4242 and a moderate increasing difficulty where that panel exposes it. For a From/To panel choose the next 3 unused 1-based indexes. Review the real controls, range-write code and cancellation behavior below; then validate, Save, reopen JSON and verify the count. A deterministic solver/bot result helps detect invalid layouts but does not certify an enjoyable difficulty curve. Runtime-generated continuation does not automatically append records to the project bank.</p><table><thead><tr><th>Actual generator implementation</th><th>Current source</th></tr></thead><tbody><tr><td>Editor/YarnWorldLevelEditor.cs:37</td><td>int _genCount = 5, _genStart = 26, _genSeed = 1234, _genBreather = 5, _genPlies = 3, _genColors = 6, _genSlots = 3;</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:38</td><td>float _genFrom = 0.45f, _genTo = 0.85f;</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:39</td><td>bool _genReplace, _genMystery = true, _genKnots = true, _genRibbons = true;</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:507</td><td>_genCount = Mathf.Clamp(EditorGUILayout.IntField(&quot;Count&quot;, _genCount), 1, 100);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:508</td><td>_genStart = Mathf.Max(1, EditorGUILayout.IntField(&quot;Start at level #&quot;, _genStart));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:509</td><td>_genSeed = EditorGUILayout.IntField(&quot;Seed&quot;, _genSeed);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:512</td><td>_genFrom = EditorGUILayout.Slider(&quot;Start difficulty&quot;, _genFrom, 0, 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:513</td><td>_genTo = EditorGUILayout.Slider(&quot;End difficulty&quot;, _genTo, 0, 1);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:516</td><td>_genBreather = EditorGUILayout.IntSlider(&quot;Breather every&quot;, _genBreather, 0, 8);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:517</td><td>_genReplace = EditorGUILayout.ToggleLeft(&quot;Replace that range (else insert)&quot;, _genReplace);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:520</td><td>_genPlies = EditorGUILayout.IntSlider(&quot;Plies&quot;, _genPlies, 2, 3);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:521</td><td>_genColors = EditorGUILayout.IntSlider(&quot;Colours&quot;, _genColors, 3, 9);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:522</td><td>_genSlots = EditorGUILayout.IntSlider(&quot;Order tags&quot;, _genSlots, 2, 4);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:525</td><td>_genMystery = EditorGUILayout.ToggleLeft(&quot;Undyed wool&quot;, _genMystery, GUILayout.Width(110));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:526</td><td>_genKnots = EditorGUILayout.ToggleLeft(&quot;Knots&quot;, _genKnots, GUILayout.Width(70));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:527</td><td>_genRibbons = EditorGUILayout.ToggleLeft(&quot;Ribbons&quot;, _genRibbons, GUILayout.Width(80));</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:531</td><td>int n = Mathf.Max(1, _genCount);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:534</td><td>float d = YwGen.Curve(i, n, _genFrom, _genTo, _genBreather, out bool br);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:538</td><td>if (GUILayout.Button($&quot;Generate {_genCount} level(s)&quot;, GUILayout.Height(26))) Generate();</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:545</td><td>int at = Mathf.Clamp(_genStart - 1, 0, list.Count);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:548</td><td>var rng = new YwRng(_genSeed);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:551</td><td>for (int i = 0; i &lt; _genCount; i++)</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:553</td><td>EditorUtility.DisplayProgressBar(&quot;Generating&quot;, $&quot;Level {at + i + 1}&quot;, i / (float)_genCount);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:554</td><td>float d = YwGen.Curve(i, _genCount, _genFrom, _genTo, _genBreather, out bool br);</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:557</td><td>Level = at + i + 1, Difficulty = d, Breather = br, Seed = _genSeed + i * 7919, AvoidMotif = prev,</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:558</td><td>Plies = br ? 2 : _genPlies, Colors = br ? Mathf.Min(5, _genColors) : _genColors, Slots = br ? Mathf.Max(3, _genSlots) : _genSlots,</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:559</td><td>Mystery = _genMystery &amp;&amp; !br ? rng.Range(0, 4) : 0, Knots = _genKnots &amp;&amp; !br ? rng.Range(0, 3) : 0, Ribbons = _genRibbons &amp;&amp; !br ? rng.Range(0, 3) : 0,</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:568</td><td>if (_genReplace) { int rm = Mathf.Min(_genCount, list.Count - at); if (rm &gt; 0) list.RemoveRange(at, rm); }</td></tr><tr><td>Editor/YarnWorldLevelEditor.cs:569</td><td>list.InsertRange(at, made);</td></tr></tbody></table></section><section id="chapter-8"><span class="num">CHAPTER 08</span><h2>Actual level schema and safe identifiers</h2><p>pieces contains layered cell groups and colour IDs. orders is an ordered list of colour requests; slots counts active tags and pegs controls waiting capacity. mystery, knot and link alter piece eligibility. A cosmetic name change must not renumber colour IDs or break the order distribution.</p><p>Canonical bank: <code>Assets/Szekipapa77YarnWorld/Games/YarnWorld/Resources/yarnworld/Levels/levels.json</code>. The actual first record below is an example of the shipped schema, including any diagnostic fields. Preserve numeric/boolean types, root version fields and array order. Source fields/comments follow; use the visual editor for encoded coordinates and type enums.</p><pre><code>{
+  &quot;HasMystery&quot;: false,
+  &quot;HasKnots&quot;: false,
+  &quot;HasRibbons&quot;: false,
+  &quot;MaxLayer&quot;: 1,
+  &quot;name&quot;: &quot;Little Heart&quot;,
+  &quot;motif&quot;: &quot;heart&quot;,
+  &quot;hint&quot;: &quot;Tap a piece of the picture to unravel it. Skeins fill the matching order tags.&quot;,
+  &quot;w&quot;: 9,
+  &quot;h&quot;: 8,
+  &quot;plies&quot;: 2,
+  &quot;slots&quot;: 4,
+  &quot;pegs&quot;: 8,
+  &quot;pieces&quot;: [
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        2,
+        1
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        6,
+        15,
+        24
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        7,
+        16
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        9,
+        18
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 7,
+      &quot;cells&quot;: [
+        11,
+        10,
+        19
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        12,
+        21,
+        20,
+        29,
+        30
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        23,
+        14
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        17,
+        26,
+        35
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        39,
+        40,
+        31,
+        22,
+        32
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        25,
+        34,
+        43
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        27,
+        28,
+        37,
+        38
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        33,
+        42
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        41,
+        50,
+        51
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        47,
+        48,
+        49
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 0,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        57,
+        58,
+        67,
+        59
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 2,
+      &quot;cells&quot;: [
+        1,
+        2,
+        11,
+        12
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 2,
+      &quot;cells&quot;: [
+        15,
+        16,
+        25,
+        7,
+        34,
+        26,
+        35,
+        17,
+        6
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 2,
+      &quot;cells&quot;: [
+        27,
+        18,
+        9
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 2,
+      &quot;cells&quot;: [
+        37,
+        28,
+        19,
+        20,
+        10
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 2,
+      &quot;cells&quot;: [
+        21,
+        22,
+        23,
+        32,
+        14,
+        33,
+        24
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 7,
+      &quot;cells&quot;: [
+        47,
+        38,
+        29
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 0,
+      &quot;cells&quot;: [
+        39,
+        30,
+        31
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 2,
+      &quot;cells&quot;: [
+        67,
+        58,
+        49,
+        48,
+        59,
+        57,
+        40
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    },
+    {
+      &quot;layer&quot;: 1,
+      &quot;color&quot;: 7,
+      &quot;cells&quot;: [
+        43,
+        42,
+        41,
+        51,
+        50
+      ],
+      &quot;mystery&quot;: false,
+      &quot;knot&quot;: 0,
+      &quot;link&quot;: -1
+    }
+  ],
+  &quot;orders&quot;: [
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    7
+  ],
+  &quot;difficulty&quot;: 0.05,
+  &quot;breather&quot;: false,
+  &quot;score&quot;: 1,
+  &quot;pegsMin&quot;: 1,
+  &quot;seed&quot;: 1000
+}</code></pre><table><thead><tr><th>Model declaration</th><th>Exact field/property</th></tr></thead><tbody></tbody></table><p>Keep GameId=yarnworld, save prefixes, resource IDs, enum values and script GUIDs stable during cosmetic editing. Visible names/hints and hierarchy/object IDs are different things. Derived validation properties are not a substitute for changing actual model fields.</p></section><section id="chapter-9"><span class="num">CHAPTER 09</span><h2>Reskin recipe: exact interface colours</h2><p>Open <code>Scripts/YwArt.cs</code> and find <code>Ink</code>, currently assigned <code>HzUI.Hex(&quot;#3A2140&quot;)</code>. For a worked edit, replace only that expression with <code>HzUI.Hex(&quot;#42C9B0&quot;)</code>, compile and relaunch. Keep the symbol/type and intended contrast. Actual consumers follow, then the full current palette/hex inventory. This edit changes those consumers; it does not automatically recolour sprites,3 Dmaterials or other independent palettes.</p><table><thead><tr><th>Actual consumer</th><th>Current code</th></tr></thead><tbody><tr><td>Scripts/YarnWorldGame.Hud.cs:79 / void BuildHudLandscape(float W, float H)</td><td>title.AddOutline(Ink, 4); title.AddShadow(new Color(0, 0, 0, 0.45f), 5);</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:283 / void RedrawBoard()</td><td>var o = t.GetComponent&lt;Outline&gt;(); o.effectColor = Ink; o.effectDistance = new Vector2(3, -3);</td></tr></tbody></table><p>Review HUD, menus, help, locked/unlocked tools, goal states, result popups and both orientations. Look through the actual Art/View/Theme files below for board/procedural colours. Rebuild affected demo outputs after accepting a colour change.</p><table><thead><tr><th>Palette location</th><th>Exact source</th></tr></thead><tbody><tr><td>Scripts/YarnWorldGame.Hud.cs:310 / HzPopup YwPopupFull(string title, string message, Color accent, Sprite art, string subtitle, int stars, (string label, Color color, Action action)[] buttons)</td><td>var st = HzUI.Label(&quot;Sub&quot;, card.transform, subtitle, 40, HzUI.Hex(&quot;#B4507A&quot;)); st.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(cw - 80, 50), new Vector2(0, y - 25));</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:361 / void ShowSettingsPopup()</td><td>(&quot;How to Play&quot;, HzUI.Hex(&quot;#E9A23B&quot;), () =&gt; HelpPage(0)),</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:197 / void BuildBoard()</td><td>static readonly Color32 Clear = new Color32(0, 0, 0, 0);</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:242 / void RedrawBoard()</td><td>static readonly Color Grey = new Color(0.62f, 0.6f, 0.6f);</td></tr><tr><td>Scripts/YarnWorldGame.cs:33 / declarations</td><td>public static readonly string[] BoostColor = { &quot;#C98B4E&quot;, &quot;#E9A23B&quot;, &quot;#3FBF9B&quot;, &quot;#E0607E&quot; };</td></tr><tr><td>Scripts/YwArt.cs:10 / declarations</td><td>public static readonly Color Plum = HzUI.Hex(&quot;#2B1B3D&quot;), PlumDeep = HzUI.Hex(&quot;#1E1229&quot;), PlumLight = HzUI.Hex(&quot;#4A2F5E&quot;), Ink = HzUI.Hex(&quot;#3A2140&quot;),</td></tr><tr><td>Scripts/YwArt.cs:11 / declarations</td><td>Cream = HzUI.Hex(&quot;#FFF4E2&quot;), Linen = HzUI.Hex(&quot;#F3E6CF&quot;), LinenDark = HzUI.Hex(&quot;#E2CFAE&quot;), Mustard = HzUI.Hex(&quot;#F2C230&quot;), Coral = HzUI.Hex(&quot;#F0656A&quot;),</td></tr><tr><td>Scripts/YwArt.cs:12 / declarations</td><td>Mint = HzUI.Hex(&quot;#3FBF9B&quot;), Sky = HzUI.Hex(&quot;#5C8FE0&quot;), Lilac = HzUI.Hex(&quot;#9A72D6&quot;), Kraft = HzUI.Hex(&quot;#E7C695&quot;), KraftDark = HzUI.Hex(&quot;#B98A55&quot;),</td></tr><tr><td>Scripts/YwArt.cs:13 / declarations</td><td>Wood = HzUI.Hex(&quot;#C98B4E&quot;), WoodDark = HzUI.Hex(&quot;#8A5A30&quot;), Sub = HzUI.Hex(&quot;#B9A3C9&quot;), Locked = HzUI.Hex(&quot;#6E5A80&quot;), CardInk = HzUI.Hex(&quot;#4A2B4F&quot;),</td></tr><tr><td>Scripts/YwArt.cs:14 / declarations</td><td>PopupCard = HzUI.Hex(&quot;#FFF6E8&quot;), PopupInner = HzUI.Hex(&quot;#FBEBD5&quot;), Mystery = HzUI.Hex(&quot;#B8B0A6&quot;);</td></tr><tr><td>Scripts/YwArt.cs:17 / declarations</td><td>public static readonly Color[] Wool =</td></tr><tr><td>Scripts/YwArt.cs:19 / declarations</td><td>HzUI.Hex(&quot;#E5484D&quot;), HzUI.Hex(&quot;#F59A3C&quot;), HzUI.Hex(&quot;#F2C94C&quot;), HzUI.Hex(&quot;#5BB55E&quot;), HzUI.Hex(&quot;#2BB3A8&quot;), HzUI.Hex(&quot;#3F7FE0&quot;),</td></tr><tr><td>Scripts/YwArt.cs:20 / declarations</td><td>HzUI.Hex(&quot;#9461D9&quot;), HzUI.Hex(&quot;#F28DBB&quot;), HzUI.Hex(&quot;#F6EEDF&quot;), HzUI.Hex(&quot;#9A6440&quot;), HzUI.Hex(&quot;#4A4458&quot;), HzUI.Hex(&quot;#B5D94A&quot;),</td></tr></tbody></table></section><section id="chapter-10"><span class="num">CHAPTER 10</span><h2>Reskin recipe: visible interface text and localization</h2><p>Worked string edit: open <code>Scripts/YarnWorldGame.Hud.cs</code>, find the display literal <code>&quot;Settings&quot;</code> in <code>var sb = HzUI.Button(&quot;Settings&quot;, _layer, &quot;&quot;, Lilac, Color.white, ShowSettingsPopup, 40, 36);</code> and change its visible value to <code>&quot;Options&quot;</code>. Keep the method/property/resource/save identifiers unchanged. The Title property and title artwork can be separate visible uses; changing the title must not rename GameId.</p><p>The exact table covers construction and later refresh assignments. In Label/Button calls, an object-name argument is not necessarily the displayed label: edit the displayed-text argument. Update initial and refreshed Sound/Music/ON/OFF labels, HUD numbering, results/help/tutorial messages and helper names/descriptions deliberately. Preserve interpolation braces, numeric formatting, rich-text tags and line breaks. Shared HLK localization does not automatically translate hard-coded game strings. Word/dictionary/category data is separate gameplay content with its own validation.</p><table><thead><tr><th>Current method/location</th><th>Display assignment</th></tr></thead><tbody><tr><td>Scripts/YarnWorldGame.Hud.cs:78 / void BuildHudLandscape(float W, float H)</td><td>var title = HzUI.Label(&quot;Title&quot;, _layer, &quot;Yarn World&quot;, 76, Mustard);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:85 / void BuildHudLandscape(float W, float H)</td><td>var rb = HzUI.Button(&quot;Restart&quot;, _layer, &quot;&quot;, Coral, Color.white, () =&gt; { if (_playing) Restart(); }, 40, 36);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:87 / void BuildHudLandscape(float W, float H)</td><td>ButtonIconLabel(rb, HzIcons.Replay, &quot;Retry&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:88 / void BuildHudLandscape(float W, float H)</td><td>var sb = HzUI.Button(&quot;Settings&quot;, _layer, &quot;&quot;, Lilac, Color.white, ShowSettingsPopup, 40, 36);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:90 / void BuildHudLandscape(float W, float H)</td><td>ButtonIconLabel(sb, HzIcons.Settings, &quot;Menu&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:91 / void BuildHudLandscape(float W, float H)</td><td>var help = HzUI.Label(&quot;Help&quot;, _layer, &quot;Tap a free piece to unravel it.\nFill the tags, keep the rail clear!&quot;, 30, Cream, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:100 / void LevelPill(Image pill)</td><td>_levelTxt = HzUI.Label(&quot;Level&quot;, pill.transform, &quot;&quot;, 58, Color.white); _levelTxt.AddOutline(new Color(0.4f, 0.05f, 0.1f, 0.4f), 3);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:102 / void LevelPill(Image pill)</td><td>_nameTxt = HzUI.Label(&quot;Name&quot;, pill.transform, &quot;&quot;, 32, new Color(1, 1, 1, 0.95f), TextAnchor.MiddleCenter, false); _nameTxt.fontStyle = FontStyle.Bold;</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:109 / void ButtonIconLabel(Button b, string icon, string label)</td><td>var t = HzUI.Label(&quot;L&quot;, b.transform, label, 40, Color.white); t.rectTransform.Stretch(); t.rectTransform.offsetMin = new Vector2(76, 0);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:125 / void ProgressCard(Image card, float w, float h)</td><td>_leftTxt = HzUI.Label(&quot;Left&quot;, card.transform, &quot;&quot;, tall ? 38 : 34, Cream, TextAnchor.MiddleLeft);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:127 / void ProgressCard(Image card, float w, float h)</td><td>_ordersTxt = HzUI.Label(&quot;Orders&quot;, card.transform, &quot;&quot;, 30, Sub, TextAnchor.MiddleLeft, false); _ordersTxt.fontStyle = FontStyle.Bold;</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:174 / void BoosterBar(float cx, float cy, float w, float h, bool horizontal)</td><td>var btn = HzUI.Button(&quot;Booster&quot; + b, parent, null, Color.white, Color.white, () =&gt; OnBooster(bb), 40, (int)(size * 0.32f));</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:197 / void BoosterBar(float cx, float cy, float w, float h, bool horizontal)</td><td>v.BadgeText = HzUI.Label(&quot;N&quot;, bd.transform, &quot;&quot;, (int)(size * 0.24f), Color.white); v.BadgeText.rectTransform.Stretch();</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:199 / void BoosterBar(float cx, float cy, float w, float h, bool horizontal)</td><td>v.Caption = HzUI.Label(&quot;Cap&quot;, v.Root, &quot;&quot;, 30, Cream);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:210 / void RefreshHud()</td><td>_nameTxt.text = D.name + (D.breather ? &quot;  -  easy stitch&quot; : &quot;&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:212 / void RefreshHud()</td><td>_leftTxt.text = left == 0 ? &quot;All unravelled!&quot; : left.ToString(CultureInfo.InvariantCulture) + (left == 1 ? &quot; piece left&quot; : &quot; pieces left&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:213 / void RefreshHud()</td><td>if (_ordersTxt) _ordersTxt.text = &quot;Orders shipped: &quot; + Mathf.Min(_shipped, B.Orders.Length).ToString(CultureInfo.InvariantCulture) + &quot;/&quot; + B.Orders.Length.ToString(CultureInfo.InvariantCulture);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:232 / void RefreshBoosters()</td><td>v.BadgeText.text = c &gt; 0 ? c.ToString(CultureInfo.InvariantCulture) : &quot;+&quot;;</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:234 / void RefreshBoosters()</td><td>v.Caption.text = un ? BoostName[b] : &quot;Level &quot; + BoostUnlock[b].ToString(CultureInfo.InvariantCulture);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:305 / HzPopup YwPopupFull(string title, string message, Color accent, Sprite art, string subtitle, int stars, (string label, Color color, Action action)[] buttons)</td><td>var t = HzUI.Label(&quot;Title&quot;, ribbon.transform, title, 72, Color.white); t.rectTransform.Stretch(6);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:310 / HzPopup YwPopupFull(string title, string message, Color accent, Sprite art, string subtitle, int stars, (string label, Color color, Action action)[] buttons)</td><td>var st = HzUI.Label(&quot;Sub&quot;, card.transform, subtitle, 40, HzUI.Hex(&quot;#B4507A&quot;)); st.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(cw - 80, 50), new Vector2(0, y - 25));</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:315 / HzPopup YwPopupFull(string title, string message, Color accent, Sprite art, string subtitle, int stars, (string label, Color color, Action action)[] buttons)</td><td>p.Message = HzUI.Label(&quot;Msg&quot;, card.transform, message, 44, CardInk, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:350 / void UnlockPopup(int b, Action done)</td><td>YwPopup(&quot;New: &quot; + BoostName[b] + &quot;!&quot;, BoostDesc[b] + &quot;\nYou get &quot; + BoostStart[b].ToString(CultureInfo.InvariantCulture) + &quot; free!&quot;, HzUI.Hex(BoostColor[b]), YwArt.Get(BoostArt[b]), null,</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:358 / void ShowSettingsPopup()</td><td>var p = YwPopup(&quot;Settings&quot;, &quot;&quot;, Lilac, null, null,</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:372 / static string SoundLabel() =&gt; HzAudio.Muted ? &quot;Sound: OFF&quot; : &quot;Sound: ON&quot;;</td><td>static string SoundLabel() =&gt; HzAudio.Muted ? &quot;Sound: OFF&quot; : &quot;Sound: ON&quot;;</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:373 / static string MusicLabel() =&gt; HzAudio.MusicMuted ? &quot;Music: OFF&quot; : &quot;Music: ON&quot;;</td><td>static string MusicLabel() =&gt; HzAudio.MusicMuted ? &quot;Music: OFF&quot; : &quot;Music: ON&quot;;</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:386 / void HelpPage(int i)</td><td>YwPopup($&quot;How to Play {i + 1}/{HelpPages.Length}&quot;, HelpPages[i], Sky, i == 0 ? YwArt.Get(&quot;keyart&quot;) : null, null,</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:400 / void StartTutorial()</td><td>ShowTip(&quot;Tap a piece of the picture to unravel it!\nIts skein flies to the tag of the same colour.&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:411 / void RefreshTutorial()</td><td>if (_tutMoves == 1) ShowTip(&quot;Three skeins of one colour ship an order.\nKeep unravelling!&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:412 / void RefreshTutorial()</td><td>else if (_tutMoves == 4) ShowTip(&quot;No matching tag? The skein waits on the peg rail.\nDon&#x27;t let the rail fill up!&quot;);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:457 / void ShowTip(string text)</td><td>_tipText = HzUI.Label(&quot;T&quot;, tip.transform, text, IsPortrait ? 36 : 34, Cream, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:527 / void CompleteGuide(int b)</td><td>Toast(&quot;Nice! &quot; + BoostName[b] + &quot; is yours&quot;, Mustard, 1.3f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:276 / void RedrawBoard()</td><td>t = HzUI.Label(&quot;T&quot;, _marksRt, &quot;&quot;, size, c); t.horizontalOverflow = HorizontalWrapMode.Overflow;</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:397 / void BuildTags(float W, float H)</td><td>_previewLbl = HzUI.Label(&quot;L&quot;, prev.transform, &quot;NEXT&quot;, 30, Sub);</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:477 / void RefreshPreview()</td><td>if (_previewLbl) _previewLbl.text = _vQueue &gt;= B.Orders.Length ? &quot;LAST&quot; : &quot;NEXT&quot;;</td></tr><tr><td>Scripts/YarnWorldGame.View.cs:500 / void BuildRail(float W, float H)</td><td>_basketTxt = HzUI.Label(&quot;N&quot;, bd.transform, &quot;0&quot;, (int)(bsz * 0.26f), Color.white); _basketTxt.rectTransform.Stretch();</td></tr><tr><td>Scripts/YarnWorldGame.cs:23 / declarations</td><td>public override string Title =&gt; &quot;Yarn World&quot;;</td></tr><tr><td>Scripts/YarnWorldGame.cs:30 / declarations</td><td>public static readonly string[] BoostName = { &quot;Extra Peg&quot;, &quot;Lantern&quot;, &quot;Tidy Basket&quot;, &quot;Snip&quot; };</td></tr><tr><td>Scripts/YarnWorldGame.cs:114 / void ShowLevelCard()</td><td>var p = YwPopup(LevelLabel(), msg, Coral, LevelCardArt(), D.name + (D.breather ? &quot;  -  easy stitch&quot; : &quot;&quot;), (&quot;Start&quot;, Mint, (Action)Begin));</td></tr><tr><td>Scripts/YarnWorldGame.cs:118 / string LevelLabel() =&gt; (YwLevels.IsGenerated(_playLevel) ? &quot;Hoop &quot; : &quot;Level &quot;) + _playLevel.ToString(CultureInfo.InvariantCulture);</td><td>string LevelLabel() =&gt; (YwLevels.IsGenerated(_playLevel) ? &quot;Hoop &quot; : &quot;Level &quot;) + _playLevel.ToString(CultureInfo.InvariantCulture);</td></tr><tr><td>Scripts/YarnWorldGame.cs:206 / void Lose()</td><td>YwPopup(&quot;Out of Room!&quot;, $&quot;The peg rail is full and no free piece fits an order.\n{Left} piece{(Left == 1 ? &quot;&quot; : &quot;s&quot;)} left.&quot;, Coral, YwArt.Get(&quot;booster_basket&quot;), null, buttons.ToArray());</td></tr><tr><td>Scripts/YarnWorldGame.cs:258 / void Refuse(int p, YwBoard.Why why)</td><td>Toast($&quot;Knotted! Unravel {B.KnotLeft(S, p).ToString(CultureInfo.InvariantCulture)} more piece{(B.KnotLeft(S, p) == 1 ? &quot;&quot; : &quot;s&quot;)} to loosen it&quot;, Cream, 1.5f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.cs:263 / void Refuse(int p, YwBoard.Why why)</td><td>Toast(&quot;Tied with a ribbon: its partner must be free too&quot;, Cream, 1.6f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.cs:268 / void Refuse(int p, YwBoard.Why why)</td><td>Toast(&quot;No room on the rail! Pick a colour an order needs&quot;, Coral, 1.6f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.cs:319 / void OnBooster(int b)</td><td>Toast(BoostName[b] + &quot; unlocks at level &quot; + BoostUnlock[b].ToString(CultureInfo.InvariantCulture), null, 1.3f, ToastY); HzAudio.Play(Sfx.Cancel, 0.4f);</td></tr><tr><td>Scripts/YarnWorldGame.cs:328 / void OnBooster(int b)</td><td>if (S.PegCap &gt;= YwBoard.MaxPegs) { Toast(&quot;The rail can&#x27;t get any longer&quot;, null, 1.2f, ToastY); HzAudio.Play(Sfx.Cancel, 0.4f); return; }</td></tr><tr><td>Scripts/YarnWorldGame.cs:337 / void OnBooster(int b)</td><td>if (S.PegsUsed == 0) { Toast(&quot;The rail is empty - nothing to tidy yet&quot;, null, 1.3f, ToastY); HzAudio.Play(Sfx.Cancel, 0.4f); return; }</td></tr><tr><td>Scripts/YarnWorldGame.cs:345 / void OnBooster(int b)</td><td>else Toast(&quot;Tap any piece to snip it free&quot;, null, 1.4f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.cs:371 / void OfferCharge(int b)</td><td>YwPopup(&quot;+1 &quot; + BoostName[b], &quot;Out of &quot; + BoostName[b] + &quot;.\nWatch a short ad for one more?&quot;, HzUI.Hex(BoostColor[b]), YwArt.Get(BoostArt[b]), null,</td></tr><tr><td>Scripts/YarnWorldGame.cs:386 / void UseLantern()</td><td>Toast(&quot;Even the lantern sees no way through - try Tidy Basket or an Extra Peg&quot;, Coral, 1.8f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.cs:430 / void Snip(int p)</td><td>Toast(&quot;No room for that colour - snip one an order needs&quot;, Coral, 1.5f, ToastY);</td></tr><tr><td>Scripts/YarnWorldGame.cs:601 / string PopupTitle()</td><td>return t ? t.GetComponent&lt;Text&gt;().text.Replace(&#x27; &#x27;, &#x27;_&#x27;) : &quot;popup&quot;;</td></tr></tbody></table></section><section id="chapter-11"><span class="num">CHAPTER 11</span><h2>Artwork, fonts, sound and licences</h2><p>Replace actual images under <code>Resources/yarnworld/Art</code> through Unity while retaining resource basenames, .meta GUIDs, Sprite/UI settings, alpha, pivots and slicing. Procedural fallback graphics in Art/View/Theme code may need separate changes. Keep all supplied font licence notices with their corresponding fonts in Kit/Resources/yarnworld/kit/Fonts, and keep applicable TMP notices in HLK editions.</p><p>Effects are the supplied PCM WAV files in Sfx; supplied music, when present, is in Music. HzAudio loads extension-free resource keys. Preserve basenames, verify loop/import settings, and audition your own replacements. A Music toggle alone does not prove a music track is supplied; inspect this actual game folder. Lossless delivery format does not recreate quality absent in an original recording.</p></section><section id="chapter-12"><span class="num">CHAPTER 12</span><h2>Saving, resets and migrations</h2><p>HzSave/PlayerPrefs store local progress, options and helper state. The actual calls below identify this game save keys and defaults; do not rename them during a visual reskin. WebGL persistence belongs to the hosting origin/browser storage, not a cloud account. Clearing site data or changing browser/origin starts separate local progress.</p><p>Test fresh progress, a completed level, helper consumption/refill, sound/music options, focus loss and relaunch. Reset only a dedicated test save. When changing a released schema, level order or key scheme, implement and test migration instead of discarding existing progress.</p><table><thead><tr><th>Actual save source</th><th>Current call</th></tr></thead><tbody><tr><td>Scripts/YarnWorldGame.Hud.cs:523 / void CompleteGuide(int b)</td><td>HzSave.SetInt(&quot;yarnworld_guided&quot; + b, 1);</td></tr><tr><td>Scripts/YarnWorldGame.Hud.cs:534 / void EndGuide(bool save)</td><td>if (save) HzSave.SetInt(&quot;yarnworld_guided&quot; + _guide, 1);</td></tr><tr><td>Scripts/YarnWorldGame.cs:50 / declarations</td><td>bool TutorialDone { get =&gt; HzSave.GetInt(&quot;yarnworld_tut&quot;, 0) == 1; set =&gt; HzSave.SetInt(&quot;yarnworld_tut&quot;, value ? 1 : 0); }</td></tr><tr><td>Scripts/YarnWorldGame.cs:51 / int Charges(int b) =&gt; HzSave.GetInt(&quot;yarnworld_b&quot; + b, 0);</td><td>int Charges(int b) =&gt; HzSave.GetInt(&quot;yarnworld_b&quot; + b, 0);</td></tr><tr><td>Scripts/YarnWorldGame.cs:52 / void SetCharges(int b, int v) =&gt; HzSave.SetInt(&quot;yarnworld_b&quot; + b, Mathf.Max(0, v));</td><td>void SetCharges(int b, int v) =&gt; HzSave.SetInt(&quot;yarnworld_b&quot; + b, Mathf.Max(0, v));</td></tr><tr><td>Scripts/YarnWorldGame.cs:100 / void ShowIntro()</td><td>if (!Unlocked(b) || HzSave.GetInt(&quot;yarnworld_seen&quot; + b, 0) == 1) continue;</td></tr><tr><td>Scripts/YarnWorldGame.cs:101 / void ShowIntro()</td><td>HzSave.SetInt(&quot;yarnworld_seen&quot; + b, 1);</td></tr><tr><td>Scripts/YarnWorldGame.cs:138 / void Begin()</td><td>if (Unlocked(b) &amp;&amp; HzSave.GetInt(&quot;yarnworld_seen&quot; + b, 0) == 1 &amp;&amp; HzSave.GetInt(&quot;yarnworld_guided&quot; + b, 0) == 0) { StartGuide(b); break; }</td></tr><tr><td>Scripts/YarnWorldGame.cs:164 / void Win()</td><td>HzSave.SetInt(&quot;yarnworld_stars&quot; + done, Mathf.Max(stars, HzSave.GetInt(&quot;yarnworld_stars&quot; + done, 0)));</td></tr><tr><td>Scripts/YarnWorldGame.cs:590 / string DebugCommandInner(string cmd)</td><td>for (int b = 0; b &lt; 4; b++) { SetCharges(b, 0); HzSave.SetInt(&quot;yarnworld_seen&quot; + b, 0); HzSave.SetInt(&quot;yarnworld_guided&quot; + b, 0); }</td></tr></tbody></table></section><section id="chapter-13"><span class="num">CHAPTER 13</span><h2>Backend and advertising configuration</h2><p>Settings asset: <code>Assets/Szekipapa77YarnWorld/Szekipapa77Ads/Resources/AdsSettings.asset</code>. AdsBackend None=0/Dummy=1/AdMob=2. The supplied configuration selects AdMob with Google test IDs and missingSdkFallback Dummy=1. With the provider SDK absent, and on WebGL, callbacks are simulated. Dummy has no real banner creative or paid impression. For a real native provider install/configure your own supported SDK and IDs, test first, then turn simulated missing-provider fallback off. The customer Build tool checks unsafe commercial fallback settings.</p><p>Rewarded success, cancellation and failure are distinct; grant an earned reward once only. Test callbacks on supported hardware. A WebGL simulation does not prove native SDK delivery or production account approval. Keep service credentials outside delivered sources. The publisher-owned Szekipapa77Ads adapter is included, with no external provider SDK binaries, HLK, IAP or remote backend in this edition.</p></section><section id="chapter-14"><span class="num">CHAPTER 14</span><h2>Android build, signing and release</h2><ol><li>Install matching Android modules. Run the game Setup menu and select Android. Review Company=Szekipapa77, product title, application identifier <code>com.szekipapa77.yarnworld</code>, version/code, orientation, icons, API targets, permissions and signing.</li><li>Use the supplied Build Android menu or a reviewed Build Profile with the Mobile scene. The command writes <code>Builds/Android/yarnworld.apk</code>. Require BuildResult.Succeeded and the final actual APK file.</li><li>Use your own keystore for a commercial release; a test/demo signature is not a store release signature. Keep signing secrets outside the delivery.</li><li>Play touch controls, tutorials, helper effects, safe areas, pause/resume, audio, save/relaunch and reward callbacks on supported hardware. A provider-free demo simulates ads; it does not validate a production provider account.</li></ol></section><section id="chapter-15"><span class="num">CHAPTER 15</span><h2>WebGL build and HyperCodeStore hosting</h2><p>Install WebGL Build Support and run Setup. The supplied Szekipapa77 template/Build WebGL command selects portrait; choose the separate landscape scene deliberately in your own Build Profile. Scene orientation and outer browser size are separate. Output: <code>Builds/WebGL/yarnworld</code>.</p><p>Deploy index.html and all matching loader/framework/data/WASM/StreamingAssets files over HTTP(S), never file://. Match compression, decompression fallback, MIME types and headers. The publisher demo belongs on HyperCodeStore, with the actual build uploaded. Verify a fresh anonymous load, real pointer controls, tutorial/helper effects, audio after interaction, save/reload and phone/desktop sizing. A 200 response alone is not gameplay verification; rebuild/rehost after accepted runtime changes.</p></section><section id="chapter-16"><span class="num">CHAPTER 16</span><h2>Troubleshooting</h2><table><thead><tr><th>Symptom</th><th>Action</th></tr></thead><tbody><tr><td>Compilation fails</td><td>Restore the matching packages and full required Kit/backend; fix the first Console error and avoid overlapping standalone game Kits.</td></tr><tr><td>Pink/invisible rendering</td><td>Run Setup, inspect Graphics and every Quality URP asset, and preserve renderer/profile GUIDs.</td></tr><tr><td>No input</td><td>Enable classic input via Both, focus the canvas and close blocking modals. Use this game actual drag/tap/hold control.</td></tr><tr><td>Tool has no visible effect</td><td>Check unlock/charges and target preconditions; show activation and subsequent effect, not only a button animation.</td></tr><tr><td>Editor changes disappear</td><td>Stop Play, Save explicitly, reopen the bank and select the edited index. Generation may leave unsaved in-memory data.</td></tr><tr><td>Generated level fails</td><td>Review this game schema, solver diagnostics, board/data relationships and range behavior; restore the backup if needed.</td></tr><tr><td>Text reverts</td><td>Edit both construction and refresh assignments from the exact source table.</td></tr><tr><td>Resources missing</td><td>Restore exact basenames/paths, importer settings, licence files and .meta GUIDs.</td></tr><tr><td>No live ads</td><td>The clean buyer excludes provider SDKs. Review actual Dummy/fallback mode and your own installed provider/account configuration.</td></tr><tr><td>Browser fails or progress resets</td><td>Inspect Console/network/compression headers and storage/origin; this is local persistence, not cloud sync.</td></tr></tbody></table><p>After source/data changes, repeat clean import, both scene tests, an early scene replacement, tutorial/ordinary win/retry, all helper effects and a saved-progress relaunch. Preserve owner-lifetime guards on delayed callbacks when extending the game.</p></section><section id="chapter-17"><span class="num">CHAPTER 17</span><h2>Support and release checklist</h2><p>Publisher: Szekipapa77. Support: <a href="mailto:szekipapa77@gmail.com">szekipapa77@gmail.com</a>. Include Yarn World, exact Unity version, platform, first Console error and reproduction steps. Never send passwords, tokens or signing secrets.</p><ol><li>Clean-import the standalone project and native package into matching Unity/URP.</li><li>Play both scenes and replace a scene shortly after startup.</li><li>Verify the guided opening, ordinary success/retry, every helper activation/effect and save/relaunch.</li><li>Work through the editor and concrete colour/text recipes in both layouts.</li><li>Rebuild Android/WebGL after accepted changes; test your intended provider setup on supported hardware.</li><li>Retain complete offline HTML/PDF documentation and applicable licences in the main download.</li><li>Verify actual public showcase, HyperCodeStore browser demo, anonymously downloadable APK and documentation links before storefront submission.</li></ol></section><footer>Yarn World · Szekipapa77 · Guide revision 2026-11-27</footer></main></html>
