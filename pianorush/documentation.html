@@ -1,0 +1,405 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Piano Rush Tiles — Developer Guide</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#252139;background:#f6f7fb;font:16px/1.72 "Segoe UI",Arial,sans-serif}aside{position:fixed;inset:0 auto 0 0;width:280px;background:#201b40;color:#fff;padding:32px 24px;overflow:auto}aside b{font:700 25px/1.2 Bahnschrift,Arial,sans-serif;display:block}aside small{color:#63e4ce;display:block;margin:15px 0 24px}nav a{color:#d5d0e5;display:block;text-decoration:none;padding:7px 0;font-size:12px}aside p a{color:#ffac70}main{margin-left:280px;padding:48px 64px;max-width:1370px}header{background:#201b40;color:white;padding:40px;border-radius:12px;border-top:5px solid #63e4ce}header small{color:#63e4ce;text-transform:uppercase;letter-spacing:.14em}h1{font:700 48px/1.1 Bahnschrift,Arial,sans-serif;margin:18px 0}h2{font:700 31px/1.2 Bahnschrift,Arial,sans-serif;margin:10px 0 22px}h3{font:700 20px/1.35 Bahnschrift,Arial,sans-serif;margin:28px 0 10px}header a{color:#ffac70}header img{max-width:100%;margin-top:22px;border-radius:8px}section{background:#fff;border:1px solid #e5e3ed;border-radius:12px;padding:32px;margin-top:25px;scroll-margin-top:20px}.num{display:inline-block;color:#6554a0;font-weight:bold;font-size:14px;letter-spacing:.16em}table{width:100%;border-collapse:collapse;font-size:12px;margin:20px 0;table-layout:fixed}td,th{padding:11px 9px;border-bottom:1px solid #dedbe9;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e9f7f3}td:first-child{width:37%}code{font:12px/1.5 Consolas,monospace;background:#f0eef6;padding:2px 4px;overflow-wrap:anywhere}pre{background:#201b40;color:#f7f5ff;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere}pre code{background:none;color:inherit}a{color:#5e479a}li{margin-bottom:8px}footer{padding:32px 0;color:#716980;font-size:13px}@media(max-width:950px){aside{position:relative;width:auto}aside nav{columns:2}main{margin:0;padding:22px}h1{font-size:36px}header,section{padding:24px}}@media print{body{background:#fff;font-size:9.5pt}aside{display:none}main{margin:0;padding:0;max-width:none}header{border-radius:0;padding:24px;print-color-adjust:exact}h1{font-size:34pt}header img{max-height:170px;width:auto}section{border:0;padding:0;break-before:page;margin:0}h2,h3{break-after:avoid}tr{break-inside:avoid}table{font-size:9px}pre{font-size:8px;line-height:1.25}pre code{font-size:9px;line-height:1.25}a{color:inherit}@page{size:A4;margin:17mm 16mm}}</style><aside><b>Piano Rush Tiles</b><small>SZEKIPAPA77 / DEVELOPER GUIDE</small><nav><a href="#chapter-1">01 &nbsp; Start here: Piano Rush Tiles</a><a href="#chapter-2">02 &nbsp; Requirements, installation and first play</a><a href="#chapter-3">03 &nbsp; Folders and exact source map</a><a href="#chapter-4">04 &nbsp; Gameplay, controls and progression</a><a href="#chapter-5">05 &nbsp; Tutorials and all helpers</a><a href="#chapter-6">06 &nbsp; Visual editor: a worked editing session</a><a href="#chapter-7">07 &nbsp; Generation, insertion, replacement and validation</a><a href="#chapter-8">08 &nbsp; Actual level schema and safe identifiers</a><a href="#chapter-9">09 &nbsp; Reskin recipe: exact interface colours</a><a href="#chapter-10">10 &nbsp; Reskin recipe: visible interface text and localization</a><a href="#chapter-11">11 &nbsp; Artwork, fonts, sound and licences</a><a href="#chapter-12">12 &nbsp; Saving, resets and migrations</a><a href="#chapter-13">13 &nbsp; Backend and advertising configuration</a><a href="#chapter-14">14 &nbsp; Android build, signing and release</a><a href="#chapter-15">15 &nbsp; WebGL build and HyperCodeStore hosting</a><a href="#chapter-16">16 &nbsp; Troubleshooting</a><a href="#chapter-17">17 &nbsp; Support and release checklist</a></nav><p><a href="guide.pdf">Download PDF</a></p></aside><main><header><small>Unity 6000.0.62f1 · Complete offline documentation</small><h1>Piano Rush Tiles<br>Developer Guide</h1><p>Install. Edit. Reskin. Build your release.</p><a href="mailto:szekipapa77@gmail.com">szekipapa77@gmail.com</a><br><img src="cover.png" alt="Piano Rush Tiles cover"></header><section id="chapter-1"><span class="num">CHAPTER 01</span><h2>Start here: Piano Rush Tiles</h2><p>Tap the descending dark piano tiles to the music. Avoid empty spaces as the song speeds along.</p><p>This is a standalone editable Unity game with 25 authored levels, 4 guided helpers, game-specific authoring/generation and local saves. The required game Kit, publisher-owned HyperCasual LiveOpsKit and TextMesh Pro resources are included. Ads ship in Dummy simulation and IAP is Disabled; external provider SDK binaries are excluded. Additional HLK example systems are reference content, not a claim that this game has every backend feature integrated.</p></section><section id="chapter-2"><span class="num">CHAPTER 02</span><h2>Requirements, installation and first play</h2><ol><li>Install Unity 6000.0.62f1 with matching Android SDK/NDK/OpenJDK and WebGL modules in Unity Hub. Retain URP 17.0.4, Unity UI 2.0.0, Input System 1.14.2 and the supplied standard modules, including screen capture and Android JNI.</li><li>Extract the complete standalone project to a short writable path. Keep Assets/Packages/ProjectSettings together, open it with the matching editor and wait for import. Fix the first Console error before continuing.</li><li>For native .unitypackage import, use a matching URP project and import every supplied entry. Retain the private game Kit and actual backend layer. Retain the supplied TextMesh Pro Essential Resources; no extra nested TMP installer is needed.</li><li>Run Tools &gt; Szekipapa77 &gt; Piano Rush Tiles&gt; Setup. Check Graphics and every Quality URP assignment, and Active Input Handling=Both. The game uses classic pointer input.</li><li>Open <code>Assets/Szekipapa77PianoRush/Games/PianoRush/Scenes/PianoRush_Mobile.unity</code> and press Play. Follow its opening card/tutorial, then use the actual controls described in the next chapter.</li><li>Stop Play, open <code>Assets/Szekipapa77PianoRush/Games/PianoRush/Scenes/PianoRush_WebGL.unity</code> and repeat in landscape. Preserve all .meta GUIDs and the exact resource basenames.</li></ol></section><section id="chapter-3"><span class="num">CHAPTER 03</span><h2>Folders and exact source map</h2><p>All game-relative paths start at <code>Assets/Szekipapa77PianoRush/Games/PianoRush</code>. Runtime UI is constructed in game code; editing an unrelated static Canvas is insufficient. Scripts owns rules/views/HUD, Editor owns authoring, Kit is required game support and Resources/pianorush owns gameplay data and media. Backend settings: <code>Assets/Szekipapa77PianoRush/HyperCasualLiveOpsKit/Resources/HLK/HLKSettings.asset</code>.</p><table><thead><tr><th>Source file</th><th>Purpose/source heading</th></tr></thead><tbody><tr><td>PianoRushGame.Field.cs</td><td>Game runtime partial</td></tr><tr><td>PianoRushGame.Hud.cs</td><td>Game runtime partial</td></tr><tr><td>PianoRushGame.cs</td><td>Piano Rush Tiles: tap the dark tiles to play the song, hold long tiles, tap both tiles of a double row; a tap on an empty / spot or a tile slipping past costs your heart. Stars at 1/3, 2/3 and the end speed the song up. / This file: song flow, input, boosters, revive, results and test hooks. PianoRushGame.Field.cs draws the lanes and tiles, / PianoRushGame.Hud.cs builds the HUD, booster bar, song list, popups and the guided tutorial.</td></tr><tr><td>PrArt.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>PrBot.cs</td><td>Solvability checks for a song (used by the editor&#x27;s Validate, the generator before serving a song, and the offline tool): / 1. structure: lanes 0..3, no overlapping tiles in a lane, at most two touches at any moment (two tiles of a double, / or one held long tile plus one tap), gold tiles single; / 2. human limits at the fastest speed the song reaches (after both star speed-ups): no two taps closer than</td></tr><tr><td>PrData.cs</td><td>Level data for Piano Rush Tiles (pure C#, JsonUtility-friendly, no UnityEngine so the dotnet bot tools can share it). / A song is a chart of tiles on 4 lanes. Positions are in &quot;slots&quot; (the song&#x27;s smallest note step, spb slots per beat); / a short tile is 1 slot tall, a long tile spans len slots. The scroll position advances at bpm/60*spb slots per second.</td></tr><tr><td>PrGen.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>PrLevels.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>PrMusic.cs</td><td>Our own piano and backing band. Piano samples (synthesized by us, one every 3 semitones from C2 to C6) are / pitch-shifted to any note; a pooled set of AudioSources plays them. The tapped melody follows the Sound toggle, / the backing (bass, chords, arpeggios, drums in the song&#x27;s style) follows the Music toggle. The backing is driven by / the song position, so star speed-ups, Slow Motion and the mid-song tempo change are heard as well as seen.</td></tr><tr><td>PrSfx.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>PrSim.cs</td><td>Game-specific model, renderer or rule support</td></tr><tr><td>PublisherNamespaceMarker.cs</td><td>Game-specific model, renderer or rule support</td></tr></tbody></table><p>Customer Setup/build/package tools are Kit/Editor/HzTools.cs. Keep the game-specific Kit and backend references; other standalone games should be integrated deliberately rather than copying overlapping Kit classes into the same project.</p></section><section id="chapter-4"><span class="num">CHAPTER 04</span><h2>Gameplay, controls and progression</h2><p>Tap the descending dark piano tiles to the music. Avoid empty spaces as the song speeds along.</p><p>Read the current level goal/limits and first-time hint; the win/fail condition is specific to this game. Complete the guided opening, an ordinary level, retry/failure, helper use and a save/relaunch. Curated content count refers only to the actual levels array, not dictionary words, helper catalogues or extra data libraries. Compare the second record with its first neighbour before changing shape, sequences or identifiers. This record uses Length, name, artist, hint, mech, style, chords, chordBeats, beatsPerBar, cover, stage, diff, spb, bpm, tempoAt, bpm 2, difficulty, breather, seed, tiles, score, botRate, botTaps, botNote. Keep array lengths and named object references consistent when adapting the level.</p><table><thead><tr><th>Actual gameplay-model entry point</th><th>Current continuation/loading implementation</th></tr></thead><tbody></tbody></table></section><section id="chapter-5"><span class="num">CHAPTER 05</span><h2>Tutorials and all helpers</h2><p>Follow the authored first-level guidance and each new helper announcement/guided use. The table gives the actual per-game catalogue, including free-charge counts rather than an assumed shared default. Activating a targeted helper only arms it: perform its required target action and check the effect. An ordinary use and a guided free use can consume charges differently.</p><table><thead><tr><th>Helper</th><th>Unlock</th><th>Free charges</th><th>Actual effect</th></tr></thead><tbody><tr><td>Extra Heart</td><td>4</td><td>2</td><td>One extra heart for this song: a miss won&#x27;t stop you.</td></tr><tr><td>Slow Motion</td><td>7</td><td>2</td><td>Slows the song down for 8 seconds.</td></tr><tr><td>Auto Hands</td><td>10</td><td>2</td><td>Plays the next 12 tiles for you, perfectly.</td></tr><tr><td>Star Power</td><td>15</td><td>2</td><td>10 seconds of Perfect hits with double points.</td></tr></tbody></table><p>Exact catalogue/effect sources: PianoRushGame.cs. Unlocks and ordinary charge/refill logic live in the game source. Out-of-charge ad actions must wait for the actual success callback. Reset only an isolated test save when replaying the entire tutorial sequence.</p></section><section id="chapter-6"><span class="num">CHAPTER 06</span><h2>Visual editor: a worked editing session</h2><ol><li>Stop Play and back up <code>Assets/Szekipapa77PianoRush/Games/PianoRush/Resources/pianorush/Levels/levels.json</code>. Open Tools &gt; Szekipapa77 &gt; Piano Rush Tiles&gt; Level Editor.</li><li>Select an ordinary early entry, duplicate it with the actual Dup/Duplicate control, and edit the visible name/title where available. Preserve the original guided opening.</li><li>Apply this game-specific example: In a backup of the second entry, change name from Ode to Joy to Ode to Joy Remix. Reopen that entry in the level editor and confirm its new name. For a separate difficulty experiment, change bpm from 96 to 97, save and compare the result in Play Mode.</li><li>Use the exact controls in the table below, validate the edited entry, resolve every issue, Save explicitly and stop/restart Play before testing the correct index.</li><li>Check the result in portrait and landscape, including completion/retry. Generator or painter changes are not necessarily saved until Save is pressed; inspect the editor dirty marker.</li></ol><table><thead><tr><th>Current editor location</th><th>Exact control</th></tr></thead><tbody><tr><td>Editor/PianoRushLevelEditor.cs:112</td><td>if (GUILayout.Button(_dirty ? &quot;Save*&quot; : &quot;Save&quot;, EditorStyles.toolbarButton, GUILayout.Width(70))) Save();</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:113</td><td>if (GUILayout.Button(&quot;Reload&quot;, EditorStyles.toolbarButton, GUILayout.Width(70)))</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:116</td><td>if (GUILayout.Button(&quot;Validate&quot;, EditorStyles.toolbarButton, GUILayout.Width(80)) &amp;&amp; Cur != null) ValidateOne(_sel);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:117</td><td>if (GUILayout.Button(&quot;Validate All&quot;, EditorStyles.toolbarButton, GUILayout.Width(90))) ValidateAll();</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:118</td><td>if (GUILayout.Button(&quot;Quick test&quot;, EditorStyles.toolbarButton, GUILayout.Width(80))) QuickTest(_sel + 1);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:139</td><td>if (GUILayout.Button($&quot;{mark}{i + 1}. {L.name}  ({L.Length / Mathf.Max(1, L.spb)} beats{(L.breather ? &quot;, breather&quot; : &quot;&quot;)}{(string.IsNullOrEmpty(L.mech) ? &quot;&quot; : &quot;, &quot; + L.mech)})&quot;, style))</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:145</td><td>if (GUILayout.Button(&quot;Add&quot;)) { Record(&quot;Add song&quot;); var n = new PrLevel { name = &quot;New Song &quot; + (_file.levels.Length + 1), seed = _file.levels.Length + 1 }; Insert(_file.levels.Length, n); }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:146</td><td>if (GUILayout.Button(&quot;Dup&quot;) &amp;&amp; Cur != null) { Record(&quot;Duplicate song&quot;); var c = Cur.Clone(); c.name += &quot; copy&quot;; Insert(_sel + 1, c); }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:147</td><td>if (GUILayout.Button(&quot;Del&quot;) &amp;&amp; Cur != null &amp;&amp; EditorUtility.DisplayDialog(&quot;Delete&quot;, &quot;Delete &quot; + Cur.name + &quot;?&quot;, &quot;Delete&quot;, &quot;Cancel&quot;)) { Record(&quot;Delete song&quot;); RemoveAt(_sel); }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:148</td><td>if (GUILayout.Button(&quot;Up&quot;) &amp;&amp; _sel &gt; 0) { Record(&quot;Move song&quot;); Swap(_sel, _sel - 1); _sel--; }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:149</td><td>if (GUILayout.Button(&quot;Down&quot;) &amp;&amp; _sel &lt; _file.levels.Length - 1) { Record(&quot;Move song&quot;); Swap(_sel, _sel + 1); _sel++; }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:188</td><td>_showGen = EditorGUILayout.Foldout(_showGen, &quot;Auto Generate&quot;, true);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:190</td><td>_genCount = EditorGUILayout.IntSlider(&quot;Count&quot;, _genCount, 1, 50);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:191</td><td>_genStart = EditorGUILayout.IntField(&quot;Start song #&quot;, Mathf.Max(1, _genStart));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:192</td><td>_genSeed = EditorGUILayout.IntField(&quot;Seed&quot;, _genSeed);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:193</td><td>_genFrom = EditorGUILayout.Slider(&quot;Start difficulty&quot;, _genFrom, 0f, 1f);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:194</td><td>_genTo = EditorGUILayout.Slider(&quot;End difficulty&quot;, _genTo, 0f, 1f);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:195</td><td>_genBreather = EditorGUILayout.IntSlider(&quot;Breather every&quot;, _genBreather, 0, 10);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:196</td><td>_genReplace = EditorGUILayout.Toggle(&quot;Replace existing&quot;, _genReplace);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:206</td><td>if (GUILayout.Button(&quot;Generate &quot; + _genCount + &quot; validated songs&quot;)) Generate();</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:249</td><td>if (L == null) { GUILayout.Label(&quot;No song&quot;); EditorGUILayout.EndVertical(); return; }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:250</td><td>EditorGUILayout.LabelField(&quot;Chart: click = tile, drag up = long, right-click = delete, Shift+click = gold&quot;, EditorStyles.miniLabel);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:254</td><td>if (GUILayout.Button(&quot;Shift all +1 slot&quot;)) { Record(&quot;Shift&quot;); foreach (var t in L.tiles) t.t += 1; }</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:349</td><td>EditorGUILayout.LabelField(&quot;Song &quot; + (_sel + 1), EditorStyles.boldLabel);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:352</td><td>foreach (var name in new[] { &quot;name&quot;, &quot;artist&quot;, &quot;hint&quot; }) EditorGUILayout.PropertyField(p.FindPropertyRelative(name));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:355</td><td>mi = EditorGUILayout.Popup(&quot;Introduces&quot;, mi, MechLabels); mech.stringValue = MechOptions[mi];</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:358</td><td>si = EditorGUILayout.Popup(&quot;Backing style&quot;, si, StyleOptions); style.stringValue = StyleOptions[si];</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:359</td><td>foreach (var name in new[] { &quot;chords&quot;, &quot;chordBeats&quot;, &quot;beatsPerBar&quot;, &quot;spb&quot;, &quot;bpm&quot;, &quot;tempoAt&quot;, &quot;bpm2&quot; }) EditorGUILayout.PropertyField(p.FindPropertyRelative(name));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:360</td><td>var cover = p.FindPropertyRelative(&quot;cover&quot;); cover.intValue = EditorGUILayout.IntSlider(&quot;Cover art&quot;, cover.intValue, 0, 7);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:361</td><td>var stage = p.FindPropertyRelative(&quot;stage&quot;); stage.intValue = EditorGUILayout.Popup(&quot;Stage&quot;, Mathf.Clamp(stage.intValue, 0, 3), PrArt.StageName);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:362</td><td>var diff = p.FindPropertyRelative(&quot;diff&quot;); diff.intValue = EditorGUILayout.Popup(&quot;Card label&quot;, Mathf.Clamp(diff.intValue, 0, 2), PrArt.DiffName);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:363</td><td>foreach (var name in new[] { &quot;difficulty&quot;, &quot;breather&quot;, &quot;seed&quot; }) EditorGUILayout.PropertyField(p.FindPropertyRelative(name));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:367</td><td>EditorGUILayout.LabelField(&quot;Selected tile&quot;, EditorStyles.boldLabel);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:369</td><td>var lane = tp.FindPropertyRelative(&quot;lane&quot;); lane.intValue = EditorGUILayout.IntSlider(&quot;Lane&quot;, lane.intValue, 0, 3);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:370</td><td>EditorGUILayout.PropertyField(tp.FindPropertyRelative(&quot;t&quot;), new GUIContent(&quot;Start slot&quot;));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:371</td><td>EditorGUILayout.PropertyField(tp.FindPropertyRelative(&quot;len&quot;), new GUIContent(&quot;Length (slots)&quot;));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:372</td><td>var kind = tp.FindPropertyRelative(&quot;kind&quot;); kind.intValue = EditorGUILayout.Popup(&quot;Kind&quot;, Mathf.Clamp(kind.intValue, 0, 1), new[] { &quot;Normal&quot;, &quot;Gold (Coin Shower)&quot; });</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:374</td><td>string nn = EditorGUILayout.DelayedTextField(&quot;Note&quot;, PrMusicTheory.NoteName(n.intValue));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:381</td><td>EditorGUILayout.LabelField($&quot;Tiles {L.tiles.Length}  ·  long {L.Count(t =&gt; t.len &gt; 1)}  ·  gold {L.Count(t =&gt; t.kind == PrKind.Gold)}  ·  length {L.Length} slots&quot;, EditorStyles.miniLabel);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:383</td><td>else if (!string.IsNullOrEmpty(L.botNote)) EditorGUILayout.HelpBox(&quot;Saved check: &quot; + L.botNote, L.score &gt;= 0 ? MessageType.None : MessageType.Warning);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:393</td><td>_showMelody = EditorGUILayout.Foldout(_showMelody, &quot;Melody import (note text -&gt; tiles)&quot;, true);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:395</td><td>EditorGUILayout.LabelField(&quot;Format: E5:2 r:2 C5+E4:4 G5*   (note:slots, r = rest, + = double, * = gold)&quot;, EditorStyles.miniLabel);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:397</td><td>_melKey = EditorGUILayout.Popup(&quot;Key&quot;, _melKey, KeyNames);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:398</td><td>_melMinor = EditorGUILayout.Toggle(&quot;Minor&quot;, _melMinor);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:399</td><td>_melTranspose = EditorGUILayout.IntSlider(&quot;Transpose&quot;, _melTranspose, -12, 12);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:400</td><td>_melHarmonize = EditorGUILayout.Toggle(&quot;Write chords&quot;, _melHarmonize);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:401</td><td>_melDouble = EditorGUILayout.Slider(&quot;Double tiles rate&quot;, _melDouble, 0, 0.6f);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:402</td><td>_melHoldTap = EditorGUILayout.Slider(&quot;Hold + tap rate&quot;, _melHoldTap, 0, 0.6f);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:403</td><td>if (GUILayout.Button(&quot;Arrange into this song (replaces its tiles)&quot;))</td></tr></tbody></table></section><section id="chapter-7"><span class="num">CHAPTER 07</span><h2>Generation, insertion, replacement and validation</h2><p>This editor has its own Replace existing and start-index behavior. The exact range-write statements below show which existing records are overwritten and when new records are inserted/appended; review those controls before committing a range that overlaps published levels.</p><p>Worked extension: back up the bank and generate a small trailing set of 3 entries with a reproducible seed such as 4242 and a moderate increasing difficulty where that panel exposes it. For a From/To panel choose the next 3 unused 1-based indexes. Review the real controls, range-write code and cancellation behavior below; then validate, Save, reopen JSON and verify the count. A deterministic solver/bot result helps detect invalid layouts but does not certify an enjoyable difficulty curve. Runtime-generated continuation does not automatically append records to the project bank.</p><table><thead><tr><th>Actual generator implementation</th><th>Current source</th></tr></thead><tbody><tr><td>Editor/PianoRushLevelEditor.cs:41</td><td>int _genCount = 5, _genStart = 26, _genSeed = 0, _genBreather = 5;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:42</td><td>float _genFrom = 0.55f, _genTo = 0.8f;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:43</td><td>bool _genReplace;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:190</td><td>_genCount = EditorGUILayout.IntSlider(&quot;Count&quot;, _genCount, 1, 50);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:191</td><td>_genStart = EditorGUILayout.IntField(&quot;Start song #&quot;, Mathf.Max(1, _genStart));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:192</td><td>_genSeed = EditorGUILayout.IntField(&quot;Seed&quot;, _genSeed);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:193</td><td>_genFrom = EditorGUILayout.Slider(&quot;Start difficulty&quot;, _genFrom, 0f, 1f);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:194</td><td>_genTo = EditorGUILayout.Slider(&quot;End difficulty&quot;, _genTo, 0f, 1f);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:195</td><td>_genBreather = EditorGUILayout.IntSlider(&quot;Breather every&quot;, _genBreather, 0, 10);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:196</td><td>_genReplace = EditorGUILayout.Toggle(&quot;Replace existing&quot;, _genReplace);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:200</td><td>float w = r.width / Mathf.Max(1, _genCount);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:201</td><td>for (int i = 0; i &lt; _genCount; i++)</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:204</td><td>EditorGUI.DrawRect(new Rect(r.x + i * w + 1, r.yMax - d * (r.height - 4) - 2, Mathf.Max(1, w - 2), d * (r.height - 4)), PrGen.IsBreather(_genStart + i, _genBreather) ? new Color(0.3f, 0.85f, 0.55f) : new Color(0.45f, 0.4f, 1f));</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:206</td><td>if (GUILayout.Button(&quot;Generate &quot; + _genCount + &quot; validated songs&quot;)) Generate();</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:211</td><td>float k = _genCount &gt; 1 ? i / (float)(_genCount - 1) : 0;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:212</td><td>float d = Mathf.Lerp(_genFrom, _genTo, k);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:213</td><td>if (PrGen.IsBreather(_genStart + i, _genBreather)) d *= 0.6f;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:224</td><td>for (int i = 0; i &lt; _genCount; i++)</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:226</td><td>int lv = _genStart + i;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:227</td><td>if (EditorUtility.DisplayCancelableProgressBar(&quot;Generating&quot;, &quot;Song &quot; + lv, i / (float)_genCount)) break;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:228</td><td>var L = PrGen.ForLevel(lv, _genSeed, GenDifficulty(i), _genBreather);</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:234</td><td>if (_genReplace &amp;&amp; idx &lt; list.Count) list[idx] = L;</td></tr><tr><td>Editor/PianoRushLevelEditor.cs:241</td><td>Debug.Log($&quot;[PianoRush] generated {_genCount - failed}/{_genCount} validated songs from #{_genStart}&quot;);</td></tr></tbody></table></section><section id="chapter-8"><span class="num">CHAPTER 08</span><h2>Actual level schema and safe identifiers</h2><p>Compare the second record with its first neighbour before changing shape, sequences or identifiers. This record uses Length, name, artist, hint, mech, style, chords, chordBeats, beatsPerBar, cover, stage, diff, spb, bpm, tempoAt, bpm 2, difficulty, breather, seed, tiles, score, botRate, botTaps, botNote. Keep array lengths and named object references consistent when adapting the level.</p><p>Canonical bank: <code>Assets/Szekipapa77PianoRush/Games/PianoRush/Resources/pianorush/Levels/levels.json</code>. The actual first record below is an example of the shipped schema, including any diagnostic fields. Preserve numeric/boolean types, root version fields and array order. Source fields/comments follow; use the visual editor for encoded coordinates and type enums.</p><pre><code>{
+  &quot;Length&quot;: 93,
+  &quot;name&quot;: &quot;Twinkle Little Star&quot;,
+  &quot;artist&quot;: &quot;Traditional&quot;,
+  &quot;hint&quot;: &quot;Tap the dark tiles as they reach the glow line&quot;,
+  &quot;mech&quot;: &quot;&quot;,
+  &quot;style&quot;: &quot;pad&quot;,
+  &quot;chords&quot;: &quot;C Am F Dm G Em G Em C Am F Dm&quot;,
+  &quot;chordBeats&quot;: 4,
+  &quot;beatsPerBar&quot;: 4,
+  &quot;cover&quot;: 0,
+  &quot;stage&quot;: 1,
+  &quot;diff&quot;: 0,
+  &quot;spb&quot;: 2,
+  &quot;bpm&quot;: 84,
+  &quot;tempoAt&quot;: -1,
+  &quot;bpm2&quot;: 0,
+  &quot;difficulty&quot;: 0.03,
+  &quot;breather&quot;: false,
+  &quot;seed&quot;: 1,
+  &quot;tiles&quot;: [
+    {
+      &quot;End&quot;: 1,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 0,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 72
+    },
+    {
+      &quot;End&quot;: 3,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 2,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 72
+    },
+    {
+      &quot;End&quot;: 5,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 4,
+      &quot;lane&quot;: 3,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 7,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 6,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 9,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 8,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 81
+    },
+    {
+      &quot;End&quot;: 11,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 10,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 81
+    },
+    {
+      &quot;End&quot;: 13,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 12,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 17,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 16,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 19,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 18,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 21,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 20,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 23,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 22,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 25,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 24,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 74
+    },
+    {
+      &quot;End&quot;: 27,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 26,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 74
+    },
+    {
+      &quot;End&quot;: 29,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 28,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 72
+    },
+    {
+      &quot;End&quot;: 33,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 32,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 35,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 34,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 37,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 36,
+      &quot;lane&quot;: 3,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 39,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 38,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 41,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 40,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 43,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 42,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 45,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 44,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 74
+    },
+    {
+      &quot;End&quot;: 49,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 48,
+      &quot;lane&quot;: 3,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 51,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 50,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 53,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 52,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 55,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 54,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 57,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 56,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 59,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 58,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 61,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 60,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 74
+    },
+    {
+      &quot;End&quot;: 65,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 64,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 72
+    },
+    {
+      &quot;End&quot;: 67,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 66,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 72
+    },
+    {
+      &quot;End&quot;: 69,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 68,
+      &quot;lane&quot;: 3,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 71,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 70,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 73,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 72,
+      &quot;lane&quot;: 3,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 81
+    },
+    {
+      &quot;End&quot;: 75,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 74,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 81
+    },
+    {
+      &quot;End&quot;: 77,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 76,
+      &quot;lane&quot;: 1,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 79
+    },
+    {
+      &quot;End&quot;: 81,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 80,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 83,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 82,
+      &quot;lane&quot;: 3,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 77
+    },
+    {
+      &quot;End&quot;: 85,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 84,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 87,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 86,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 76
+    },
+    {
+      &quot;End&quot;: 89,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 88,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 74
+    },
+    {
+      &quot;End&quot;: 91,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 90,
+      &quot;lane&quot;: 0,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 74
+    },
+    {
+      &quot;End&quot;: 93,
+      &quot;Long&quot;: false,
+      &quot;t&quot;: 92,
+      &quot;lane&quot;: 2,
+      &quot;len&quot;: 1,
+      &quot;kind&quot;: 0,
+      &quot;n&quot;: 72
+    }
+  ],
+  &quot;score&quot;: 0.009651606,
+  &quot;botRate&quot;: 1.2645161,
+  &quot;botTaps&quot;: 42,
+  &quot;botNote&quot;: &quot;OK 33s taps=42 rate=1.3/s peak=1.7/s gap=0.61s dbl=0 long=0 holdtap=0 gold=0 diff=0.01 bot=903&quot;
+}</code></pre><table><thead><tr><th>Model declaration</th><th>Exact field/property</th></tr></thead><tbody><tr><td>Scripts/PrData.cs:15</td><td>public int t;          // start slot</td></tr><tr><td>Scripts/PrData.cs:16</td><td>public int lane;       // 0..3</td></tr><tr><td>Scripts/PrData.cs:17</td><td>public int len = 1;    // slots (1 = short tile, &gt;= 2 = long tile)</td></tr><tr><td>Scripts/PrData.cs:18</td><td>public int kind;       // PrKind</td></tr><tr><td>Scripts/PrData.cs:19</td><td>public int n = 60;     // MIDI note played when hit</td></tr><tr><td>Scripts/PrData.cs:21</td><td>public int End =&gt; t + Math.Max(1, len);</td></tr><tr><td>Scripts/PrData.cs:22</td><td>public bool Long =&gt; len &gt; 1;</td></tr><tr><td>Scripts/PrData.cs:40</td><td>public string name = &quot;New Song&quot;;</td></tr><tr><td>Scripts/PrData.cs:41</td><td>public string artist = &quot;Piano Rush Band&quot;;</td></tr><tr><td>Scripts/PrData.cs:42</td><td>public string hint = &quot;&quot;;        // first-time hint shown on the song card</td></tr><tr><td>Scripts/PrData.cs:43</td><td>public string mech = &quot;&quot;;        // mechanic introduced here (PrMech)</td></tr><tr><td>Scripts/PrData.cs:44</td><td>public string style = &quot;pop&quot;;    // backing style: pad, pop, waltz, arp, ballad</td></tr><tr><td>Scripts/PrData.cs:45</td><td>public string chords = &quot;C G Am F&quot;; // one chord per chordBeats beats, loops</td></tr><tr><td>Scripts/PrData.cs:46</td><td>public int chordBeats = 4;</td></tr><tr><td>Scripts/PrData.cs:47</td><td>public int beatsPerBar = 4;</td></tr><tr><td>Scripts/PrData.cs:48</td><td>public int cover;               // 0..7 cover art</td></tr><tr><td>Scripts/PrData.cs:49</td><td>public int stage;               // 0..3 stage background</td></tr><tr><td>Scripts/PrData.cs:50</td><td>public int diff;                // 0 easy, 1 normal, 2 hard (card label)</td></tr><tr><td>Scripts/PrData.cs:51</td><td>public int spb = 2;             // slots per beat</td></tr><tr><td>Scripts/PrData.cs:52</td><td>public float bpm = 100;</td></tr><tr><td>Scripts/PrData.cs:53</td><td>public int tempoAt = -1;        // slot where the tempo changes (-1 = never)</td></tr><tr><td>Scripts/PrData.cs:54</td><td>public float bpm2;</td></tr><tr><td>Scripts/PrData.cs:55</td><td>public float difficulty = 0.3f; // design difficulty 0..1 (generator target)</td></tr><tr><td>Scripts/PrData.cs:56</td><td>public bool breather;</td></tr><tr><td>Scripts/PrData.cs:57</td><td>public int seed;</td></tr><tr><td>Scripts/PrData.cs:58</td><td>public PrTile[] tiles = new PrTile[0];</td></tr><tr><td>Scripts/PrData.cs:61</td><td>public float score = -1;</td></tr><tr><td>Scripts/PrData.cs:62</td><td>public float botRate;</td></tr><tr><td>Scripts/PrData.cs:63</td><td>public int botTaps;</td></tr><tr><td>Scripts/PrData.cs:64</td><td>public string botNote = &quot;&quot;;</td></tr><tr><td>Scripts/PrData.cs:66</td><td>public int Length</td></tr><tr><td>Scripts/PrData.cs:71</td><td>public float BpmAt(float slot) =&gt; tempoAt &gt;= 0 &amp;&amp; bpm2 &gt; 0 &amp;&amp; slot &gt;= tempoAt ? bpm2 : bpm;</td></tr><tr><td>Scripts/PrData.cs:72</td><td>public float SlotsPerSecondAt(float slot) =&gt; BpmAt(slot) / 60f * Math.Max(1, spb);</td></tr><tr><td>Scripts/PrData.cs:109</td><td>public int Count(Func&lt;PrTile, bool&gt; f) { int n = 0; foreach (var t in tiles) if (f(t)) n++; return n; }</td></tr><tr><td>Scripts/PrData.cs:115</td><td>public PrLevel[] levels = new PrLevel[0];</td></tr></tbody></table><p>Keep GameId=pianorush, save prefixes, resource IDs, enum values and script GUIDs stable during cosmetic editing. Visible names/hints and hierarchy/object IDs are different things. Derived validation properties are not a substitute for changing actual model fields.</p></section><section id="chapter-9"><span class="num">CHAPTER 09</span><h2>Reskin recipe: exact interface colours</h2><p>Open <code>Scripts/PrArt.cs</code> and find <code>Ink</code>, currently assigned <code>HzUI.Hex(&quot;#2A1B57&quot;)</code>. For a worked edit, replace only that expression with <code>HzUI.Hex(&quot;#42C9B0&quot;)</code>, compile and relaunch. Keep the symbol/type and intended contrast. Actual consumers follow, then the full current palette/hex inventory. This edit changes those consumers; it does not automatically recolour sprites,3 Dmaterials or other independent palettes.</p><table><thead><tr><th>Actual consumer</th><th>Current code</th></tr></thead><tbody><tr><td>Scripts/PianoRushGame.Hud.cs:107 / void BuildHud()</td><td>var et = HzUI.Label(&quot;T&quot;, en.transform, &quot;ENDLESS&quot;, 32, Ink); et.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:173 / static void Fit(Text t, int min = 22)</td><td>var t = HzUI.Label(&quot;T&quot;, p.transform, DiffName[diff], 30, diff == 0 ? Ink : Color.white); t.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:680 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>if (crowns &gt; 0) { var ct = HzUI.Label(&quot;N&quot;, ert, crowns.ToString(), 30, Gold); ct.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(80, 40), new Vector2(0, -16)); ct.AddOutline(Ink, 2); }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:845 / HzPopup TopPopup()</td><td>Color fg = bg == Gold ? Ink : Color.white;</td></tr></tbody></table><p>Review HUD, menus, help, locked/unlocked tools, goal states, result popups and both orientations. Look through the actual Art/View/Theme files below for board/procedural colours. Rebuild affected demo outputs after accepting a colour change.</p><table><thead><tr><th>Palette location</th><th>Exact source</th></tr></thead><tbody><tr><td>Scripts/PianoRushGame.Field.cs:59 / declarations</td><td>static readonly Color TileTint = HzUI.Hex(&quot;#5B46E6&quot;), GoldTint = HzUI.Hex(&quot;#FFC83D&quot;), HoldFill = HzUI.Hex(&quot;#BFF8FF&quot;);</td></tr><tr><td>Scripts/PianoRushGame.Field.cs:163 / void BuildSongView()</td><td>if (!coin.sprite) { coin.sprite = HzUI.Circle(30); coin.color = HzUI.Hex(&quot;#FFE27A&quot;); }</td></tr><tr><td>Scripts/PianoRushGame.Field.cs:242 / void SwitchStage(int stage, bool instant = false)</td><td>if (!v.icon.sprite) { v.icon.sprite = HzUI.Circle(30); v.icon.color = HzUI.Hex(&quot;#FFE27A&quot;); }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:72 / void BuildHud()</td><td>var hi = HzIcons.Icon(heart, HzIcons.Heart, 78, HzUI.Hex(&quot;#FF4F9A&quot;));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:204 / void BuildBoosterBar()</td><td>var badge = HzUI.Panel(&quot;Badge&quot;, v.Root, HzUI.Hex(&quot;#FF3B6B&quot;), 24);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:388 / void ShowJudge(bool perfect, int combo)</td><td>if (perfect) _judgeGrad.Set(HzUI.Hex(&quot;#FFFFFF&quot;), HzUI.Hex(&quot;#FF8AF0&quot;)); else _judgeGrad.Set(HzUI.Hex(&quot;#FFFFFF&quot;), Cyan);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:568 / void ShowHome()</td><td>title.gameObject.AddComponent&lt;PrGradient&gt;().Set(Color.white, HzUI.Hex(&quot;#FF9AF2&quot;));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:610 / void BuildFeatured(RectTransform content, float cw, float y, float h, int n)</td><td>var card = HzUI.Img(&quot;Featured&quot;, content, HzUI.Gradient(HzUI.Hex(&quot;#7A3BFF&quot;), HzUI.Hex(&quot;#2E1B8C&quot;)), Color.white);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:614 / void BuildFeatured(RectTransform content, float cw, float y, float h, int n)</td><td>card.sprite = HzUI.RoundRect(44); card.type = Image.Type.Sliced; card.color = HzUI.Hex(&quot;#4B2BC4&quot;);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:716 / void BuildHomeSides(float rw, float cw, float rh)</td><td>logo.gameObject.AddComponent&lt;PrGradient&gt;().Set(Color.white, HzUI.Hex(&quot;#FF9AF2&quot;));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:786 / HzPopup TopPopup()</td><td>card.color = HzUI.Hex(&quot;#2B1F86&quot;);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:798 / HzPopup TopPopup()</td><td>ribbon.gameObject.AddComponent&lt;PrGradient&gt;().Set(HzUI.Hex(&quot;#FF6FE0&quot;), HzUI.Hex(&quot;#B43BFF&quot;));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:906 / void RevivePopup()</td><td>var hi = HzIcons.Icon(row, HzIcons.Heart, 120, HzUI.Hex(&quot;#FF4F9A&quot;)); hi.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(160, 160));</td></tr><tr><td>Scripts/PianoRushGame.cs:32 / declarations</td><td>public static readonly string[] BoostColor = { &quot;#FF4F9A&quot;, &quot;#7A5CFF&quot;, &quot;#3EB8FF&quot;, &quot;#FFB23D&quot; };</td></tr><tr><td>Scripts/PrArt.cs:11 / declarations</td><td>public static readonly Color Indigo = HzUI.Hex(&quot;#241A5E&quot;), Night = HzUI.Hex(&quot;#140E38&quot;), Violet = HzUI.Hex(&quot;#6A3BFF&quot;), Magenta = HzUI.Hex(&quot;#FF4FD8&quot;),</td></tr><tr><td>Scripts/PrArt.cs:12 / declarations</td><td>Cyan = HzUI.Hex(&quot;#3EE8FF&quot;), Gold = HzUI.Hex(&quot;#FFC83D&quot;), Orange = HzUI.Hex(&quot;#FF9A3D&quot;), Card = HzUI.Hex(&quot;#2E2378&quot;), CardDark = HzUI.Hex(&quot;#1E1652&quot;),</td></tr><tr><td>Scripts/PrArt.cs:13 / declarations</td><td>Ink = HzUI.Hex(&quot;#2A1B57&quot;), Sub = HzUI.Hex(&quot;#B9B0F0&quot;), Red = HzUI.Hex(&quot;#FF4D6A&quot;), Green = HzUI.Hex(&quot;#4BE38A&quot;),</td></tr><tr><td>Scripts/PrArt.cs:14 / declarations</td><td>TileTop = HzUI.Hex(&quot;#4B37B8&quot;), TileC = HzUI.Hex(&quot;#2B2080&quot;), StartC = HzUI.Hex(&quot;#20B5E8&quot;), White = Color.white;</td></tr><tr><td>Scripts/PrArt.cs:18 / declarations</td><td>public static readonly string[] StageTop = { &quot;#3A1F8C&quot;, &quot;#6E6AD8&quot;, &quot;#0E3C7A&quot;, &quot;#7A2A7C&quot; }, StageBot = { &quot;#0C0830&quot;, &quot;#2A2470&quot;, &quot;#04122E&quot;, &quot;#200A3A&quot; };</td></tr><tr><td>Scripts/PrArt.cs:20 / declarations</td><td>public static readonly string[] DiffColor = { &quot;#4BE38A&quot;, &quot;#3EB8FF&quot;, &quot;#FF4FD8&quot; };</td></tr></tbody></table></section><section id="chapter-10"><span class="num">CHAPTER 10</span><h2>Reskin recipe: visible interface text and localization</h2><p>Worked string edit: open <code>Scripts/PianoRushGame.Hud.cs</code>, find the display literal <code>&quot;Settings&quot;</code> in <code>var p = MakePopup(inSong ? &quot;Paused&quot; : &quot;Settings&quot;, null, null);</code> and change its visible value to <code>&quot;Options&quot;</code>. Keep the method/property/resource/save identifiers unchanged. The Title property and title artwork can be separate visible uses; changing the title must not rename GameId.</p><p>The exact table covers construction and later refresh assignments. In Label/Button calls, an object-name argument is not necessarily the displayed label: edit the displayed-text argument. Update initial and refreshed Sound/Music/ON/OFF labels, HUD numbering, results/help/tutorial messages and helper names/descriptions deliberately. Preserve interpolation braces, numeric formatting, rich-text tags and line breaks. Shared HLK localization does not automatically translate hard-coded game strings. Word/dictionary/category data is separate gameplay content with its own validation.</p><table><thead><tr><th>Current method/location</th><th>Display assignment</th></tr></thead><tbody><tr><td>Scripts/PianoRushGame.Field.cs:150 / void BuildSongView()</td><td>_startLabel = HzUI.Label(&quot;Label&quot;, _startView.rt, &quot;START&quot;, (int)Mathf.Clamp(_laneW * 0.2f, 26, 54), Color.white);</td></tr><tr><td>Scripts/PianoRushGame.Field.cs:177 / void BuildSongView()</td><td>var t = HzUI.Label(&quot;Float&quot;, _fxLayer, &quot;&quot;, 52, Gold);</td></tr><tr><td>Scripts/PianoRushGame.Field.cs:568 / void EndBonus()</td><td>if (_bonusCoins &gt; 0) { HzAudio.Play(Sfx.Coin, 0.7f); Toast(&quot;+&quot; + _bonusCoins + &quot; coins&quot;, Gold, 1.3f, 0.62f); }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:76 / void BuildHud()</td><td>_heartText = HzUI.Label(&quot;Count&quot;, heart, &quot;x1&quot;, 54, Color.white, TextAnchor.MiddleLeft);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:81 / void BuildHud()</td><td>_scoreText = HzUI.Label(&quot;Score&quot;, _column, &quot;0&quot;, 128, Color.white);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:85 / void BuildHud()</td><td>_judgeText = HzUI.Label(&quot;Judge&quot;, _column, &quot;&quot;, 84, Color.white);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:95 / void BuildHud()</td><td>var nm = HzUI.Label(&quot;Name&quot;, _infoGroup, _song.name, 70, Color.white); Fit(nm);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:98 / void BuildHud()</td><td>var ar = HzUI.Label(&quot;Artist&quot;, _infoGroup, _song.artist, 40, Sub, TextAnchor.MiddleCenter, false); Fit(ar);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:107 / void BuildHud()</td><td>var et = HzUI.Label(&quot;T&quot;, en.transform, &quot;ENDLESS&quot;, 32, Ink); et.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:110 / void BuildHud()</td><td>var best = HzUI.Label(&quot;Best&quot;, _infoGroup, bestScore &gt; 0 ? &quot;Best &quot; + bestScore : &quot;&quot;, 38, Gold);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:123 / void BuildHud()</td><td>var tagT = HzUI.Label(&quot;T&quot;, tag.transform, &quot;NEW!&quot;, 34, Color.white); tagT.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:124 / void BuildHud()</td><td>_mechText = HzUI.Label(&quot;Text&quot;, _mechGroup, &quot;&quot;, 44, Color.white, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:129 / void BuildHud()</td><td>_bannerText = HzUI.Label(&quot;Banner&quot;, _column, &quot;&quot;, 100, Gold);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:137 / void BuildHud()</td><td>_countText = HzUI.Label(&quot;Countdown&quot;, _field, &quot;&quot;, 240, Color.white);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:146 / void BuildHud()</td><td>_guideText = HzUI.Label(&quot;Text&quot;, _guidePill.transform, &quot;&quot;, 46, Color.white, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:173 / static void Fit(Text t, int min = 22)</td><td>var t = HzUI.Label(&quot;T&quot;, p.transform, DiffName[diff], 30, diff == 0 ? Ink : Color.white); t.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:190 / void BuildBoosterBar()</td><td>var btn = HzUI.Button(&quot;Booster&quot; + b, bar.transform, null, HzUI.Hex(BoostColor[b]), Color.white, () =&gt; OnBooster(bi), 40, (int)(size * 0.28f));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:208 / void BuildBoosterBar()</td><td>v.BadgeText = HzUI.Label(&quot;T&quot;, badge.transform, &quot;0&quot;, (int)(size * 0.27f), Color.white); v.BadgeText.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:214 / void BuildBoosterBar()</td><td>var lt = HzUI.Label(&quot;Song&quot;, lk.transform, &quot;Song &quot; + BoostUnlock[b], (int)(size * 0.2f), Gold);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:235 / void BuildSides()</td><td>var nm = HzUI.Label(&quot;Name&quot;, left, _song.name, 54, Color.white); Fit(nm);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:237 / void BuildSides()</td><td>var ar = HzUI.Label(&quot;Artist&quot;, left, _song.artist, 36, Sub, TextAnchor.MiddleCenter, false); Fit(ar);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:241 / void BuildSides()</td><td>_sideBest = HzUI.Label(&quot;Best&quot;, left, &quot;&quot;, 40, Gold);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:243 / void BuildSides()</td><td>var stage = HzUI.Label(&quot;Stage&quot;, left, &quot;Song &quot; + _play + &quot;  -  &quot; + StageName[((_song.stage % 4) + 4) % 4], 32, Sub, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:260 / void BuildSides()</td><td>var tt = HzUI.Label(&quot;T&quot;, row, tips[i], 34, Color.white, TextAnchor.MiddleLeft, false);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:277 / void BuildSides()</td><td>label = HzUI.Label(&quot;N&quot;, p.transform, Coins.ToString(), 46, Color.white, TextAnchor.MiddleCenter);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:294 / void RefreshHud()</td><td>if (_sideBest) { int b = SongBest(_play); _sideBest.text = b &gt; 0 ? &quot;Best &quot; + b : &quot;&quot;; }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:309 / void RefreshBoosters()</td><td>v.BadgeText.text = free ? &quot;FREE&quot; : c &gt; 0 ? c.ToString() : &quot;+&quot;;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:320 / void UpdateHudLive()</td><td>if (_sim.Hearts != _shownHearts) { _shownHearts = _sim.Hearts; _heartText.text = &quot;x&quot; + _shownHearts; }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:387 / void ShowJudge(bool perfect, int combo)</td><td>_judgeText.text = perfect ? (combo &gt; 1 ? &quot;Perfect x&quot; + combo : &quot;Perfect&quot;) : &quot;Great&quot;;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:418 / void BoosterFx(int b)</td><td>Banner(BoostName[b].ToUpperInvariant() + &quot;!&quot;, HzUI.Hex(BoostColor[b]));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:458 / void SetGuideText(string text)</td><td>_guideText.text = text ?? &quot;&quot;;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:472 / void RefreshGuide()</td><td>text = &quot;New booster! Tap &quot; + BoostName[_guideBooster] + &quot; to try it for free&quot;;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:562 / void ShowHome()</td><td>var title = HzUI.Label(&quot;Title&quot;, col, &quot;Piano Rush&quot;, 76, Color.white); Fit(title);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:589 / void ShowHome()</td><td>var hdr = HzUI.Label(&quot;Header&quot;, content, &quot;All songs&quot;, 48, Color.white, TextAnchor.MiddleLeft); hdr.AddOutline(new Color(0.12f, 0.05f, 0.35f, 0.9f), 3);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:624 / void BuildFeatured(RectTransform content, float cw, float y, float h, int n)</td><td>var tag = HzUI.Label(&quot;Tag&quot;, card.transform, n == 1 &amp;&amp; SongStars(1) == 0 ? &quot;FIRST SONG&quot; : &quot;NEXT SONG&quot;, 34, Gold, TextAnchor.MiddleLeft);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:626 / void BuildFeatured(RectTransform content, float cw, float y, float h, int n)</td><td>var nm = HzUI.Label(&quot;Name&quot;, card.transform, L.name, 56, Color.white, TextAnchor.MiddleLeft); Fit(nm);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:628 / void BuildFeatured(RectTransform content, float cw, float y, float h, int n)</td><td>var ar = HzUI.Label(&quot;Artist&quot;, card.transform, L.artist, 34, Sub, TextAnchor.MiddleLeft, false); Fit(ar);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:653 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>var nm = HzUI.Label(&quot;Name&quot;, card.transform, L.name, 44, Color.white, TextAnchor.MiddleLeft); Fit(nm);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:655 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>var ar = HzUI.Label(&quot;Artist&quot;, card.transform, L.artist, 30, Sub, TextAnchor.MiddleLeft, false); Fit(ar);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:674 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>var eb = HzUI.Button(&quot;Endless&quot;, card.transform, null, new Color(0.35f, 0.2f, 0.75f), Color.white, () =&gt; PlaySong(n, true), 30, 30);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:680 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>if (crowns &gt; 0) { var ct = HzUI.Label(&quot;N&quot;, ert, crowns.ToString(), 30, Gold); ct.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(80, 40), new Vector2(0, -16)); ct.AddOutline(Ink, 2); }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:687 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>if (!ok) { Toast(&quot;Watch the whole video to unlock&quot;, null, 1.4f); return; }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:688 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>AdUnlocked = n; HzAudio.Play(Sfx.SongUnlock, 0.7f); Toast(L.name + &quot; unlocked!&quot;, Gold, 1.4f); ShowHome();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:701 / void BuildSongCard(RectTransform content, float cw, float y, float h, int n, int unlockedMax)</td><td>lbtn.onClick.AddListener(() =&gt; { HzAudio.Play(Sfx.Locked, 0.5f); Toast(&quot;Clear song &quot; + (n - 1) + &quot; to unlock&quot;, null, 1.3f); });</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:712 / void BuildHomeSides(float rw, float cw, float rh)</td><td>var logo = HzUI.Label(&quot;Logo&quot;, left, &quot;Piano\nRush Tiles&quot;, 104, Color.white);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:717 / void BuildHomeSides(float rw, float cw, float rh)</td><td>var sub = HzUI.Label(&quot;Sub&quot;, left, &quot;Tap the tiles. Play the song.&quot;, 40, Sub, TextAnchor.MiddleCenter, false);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:748 / void BuildHomeSides(float rw, float cw, float rh)</td><td>var t = HzUI.Label(&quot;T&quot;, row, rows[i], 40, Sub, TextAnchor.MiddleLeft, false); t.fontStyle = FontStyle.Bold;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:750 / void BuildHomeSides(float rw, float cw, float rh)</td><td>var v = HzUI.Label(&quot;V&quot;, row, vals[i], 54, Color.white, TextAnchor.MiddleRight); v.rectTransform.Stretch();</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:799 / HzPopup TopPopup()</td><td>var t = HzUI.Label(&quot;Title&quot;, ribbon.transform, title, 70, Color.white); t.rectTransform.Stretch(6);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:821 / HzPopup TopPopup()</td><td>var l = HzUI.Label(&quot;Msg&quot;, b.Card, text, size, color, TextAnchor.MiddleCenter, display);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:840 / HzPopup TopPopup()</td><td>var btn = HzUI.Button(&quot;Btn_&quot; + label, parent, null, bg, Color.white, onClick, font, (int)Mathf.Min(60, size.y / 2));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:846 / HzPopup TopPopup()</td><td>var l = HzUI.Label(&quot;Label&quot;, rt, label, font, fg);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:887 / void UnlockPopup(int b, Action next)</td><td>var p = MakePopup(&quot;New Booster!&quot;, null, Get(BoostArt[b]));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:892 / void UnlockPopup(int b, Action next)</td><td>AddPopupButton(p, &quot;Got it&quot;, Gold, true, () =&gt; next?.Invoke());</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:899 / void RevivePopup()</td><td>var p = MakePopup(&quot;Continue?&quot;, null, null);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:910 / void RevivePopup()</td><td>AddPopupButton(p, free ? &quot;Free revive&quot; : &quot;Revive&quot;, free ? Gold : Green, true, () =&gt;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:916 / void RevivePopup()</td><td>AddPopupButton(p, &quot;No thanks&quot;, Violet, false, () =&gt; { done = true; Fail(); });</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:974 / void ResultPopup(bool win, bool best)</td><td>var ct = HzUI.Label(&quot;N&quot;, cr, &quot;+&quot; + _coinsRun, 56, Gold, TextAnchor.MiddleLeft); ct.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(240, 80), new Vector2(80, 0));</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:980 / void ResultPopup(bool win, bool best)</td><td>AddPopupButton(p, &quot;NEXT SONG&quot;, Gold, true, NextSong, HzIcons.ArrowForward);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:981 / void ResultPopup(bool win, bool best)</td><td>AddPopupButton(p, &quot;Replay&quot;, Cyan, false, Replay, HzIcons.Replay);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:982 / void ResultPopup(bool win, bool best)</td><td>AddPopupButton(p, &quot;Songs&quot;, Violet, false, GoHome, HzIcons.Home);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:986 / void ResultPopup(bool win, bool best)</td><td>AddPopupButton(p, &quot;Retry&quot;, Gold, true, Replay, HzIcons.Replay);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:987 / void ResultPopup(bool win, bool best)</td><td>AddPopupButton(p, &quot;Songs&quot;, Violet, false, GoHome, HzIcons.Home);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:994 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>var p = MakePopup(inSong ? &quot;Paused&quot; : &quot;Settings&quot;, null, null);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:996 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>sound = AddPopupButton(p, HzAudio.Muted ? &quot;Sound: OFF&quot; : &quot;Sound: ON&quot;, Cyan, false, null, HzAudio.Muted ? HzIcons.SoundOff : HzIcons.SoundOn);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1003 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>music = AddPopupButton(p, HzAudio.MusicMuted ? &quot;Music: OFF&quot; : &quot;Music: ON&quot;, Cyan, false, null, HzAudio.MusicMuted ? MusicOffIcon : MusicOnIcon);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1011 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>var how = AddPopupButton(p, &quot;How to play&quot;, Violet, false, null, HzIcons.Help);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1016 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>AddPopupButton(p, &quot;Restart&quot;, Orange, false, Replay, HzIcons.Replay);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1017 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>AddPopupButton(p, &quot;Songs&quot;, Violet, false, GoHome, HzIcons.Home);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1019 / void SettingsPopup(bool inSong, bool wasRunning)</td><td>AddPopupButton(p, inSong ? &quot;Resume&quot; : &quot;Close&quot;, Gold, true, null, inSong ? HzIcons.Play : HzIcons.Check);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1026 / static void SetPillText(Button b, string text, string icon)</td><td>var l = b.transform.Find(&quot;Label&quot;); if (l) l.GetComponent&lt;Text&gt;().text = text;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1027 / static void SetPillText(Button b, string text, string icon)</td><td>if (icon != null) { var ic = b.transform.Find(&quot;Icon&quot;); if (ic) ic.GetComponent&lt;Text&gt;().text = icon; }</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1032 / void HowToPopup()</td><td>var p = MakePopup(&quot;How to play&quot;, null, null);</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1048 / void HowToPopup()</td><td>var t = HzUI.Label(&quot;T&quot;, row, lines[i], 36, Color.white, TextAnchor.MiddleLeft, false); t.fontStyle = FontStyle.Bold;</td></tr><tr><td>Scripts/PianoRushGame.Hud.cs:1052 / void HowToPopup()</td><td>AddPopupButton(p, &quot;Got it&quot;, Gold, true, null);</td></tr><tr><td>Scripts/PianoRushGame.cs:21 / declarations</td><td>public override string Title =&gt; &quot;Piano Rush Tiles&quot;;</td></tr><tr><td>Scripts/PianoRushGame.cs:29 / declarations</td><td>public static readonly string[] BoostName = { &quot;Extra Heart&quot;, &quot;Slow Motion&quot;, &quot;Auto Hands&quot;, &quot;Star Power&quot; };</td></tr><tr><td>Scripts/PianoRushGame.cs:295 / public void OnHit(PrNote n, bool perfect, int points)</td><td>if (_tutorialStep &gt;= 1 &amp;&amp; _tutorialStep &lt;= 3 &amp;&amp; !n.auto) { _tutorialStep++; if (_tutorialStep == 4) { TutorialDone = true; Toast(&quot;Great! Tap every dark tile.\nNever tap the empty spaces.&quot;, Gold, 2.2f, 0.62f); } }</td></tr><tr><td>Scripts/PianoRushGame.cs:310 / public void OnMiss(PrNote n, int lane, float slot)</td><td>if (_tutorialStep &lt; 4 &amp;&amp; _play == 1) Toast(&quot;Oops! Tap only the dark tiles&quot;, Red, 1.6f, 0.62f);</td></tr><tr><td>Scripts/PianoRushGame.cs:320 / void AfterMiss()</td><td>Toast(&quot;Extra Heart saved you!&quot;, Magenta, 1.4f, 0.62f);</td></tr><tr><td>Scripts/PianoRushGame.cs:482 / void OnBooster(int b)</td><td>Toast(BoostName[b] + &quot; unlocks at song &quot; + BoostUnlock[b], null, 1.4f, 0.62f); HzAudio.Play(Sfx.Locked, 0.5f);</td></tr><tr><td>Scripts/PianoRushGame.cs:489 / void OnBooster(int b)</td><td>if (BoostActive(b)) { Toast(BoostName[b] + &quot; is already on&quot;, null, 1.1f, 0.62f); return; }</td></tr><tr><td>Scripts/PianoRushGame.cs:491 / void OnBooster(int b)</td><td>if (_guideBooster == b) { HzSave.SetInt(&quot;pianorush_guided&quot; + b, 1); _guideBooster = -1; Toast(&quot;Free try! &quot; + BoostDesc[b], Gold, 2.0f, 0.62f); }</td></tr><tr><td>Scripts/PianoRushGame.cs:523 / void OfferCharge(int b)</td><td>var p = MakePopup(&quot;+1 &quot; + BoostName[b], &quot;Out of &quot; + BoostName[b] + &quot;.\n&quot; + BoostDesc[b], Get(BoostArt[b]));</td></tr><tr><td>Scripts/PianoRushGame.cs:524 / void OfferCharge(int b)</td><td>AddPopupButton(p, &quot;Watch ad +1&quot;, Gold, true, () =&gt; HzPlatform.Rewarded(GameId, &quot;booster_&quot; + b, ok =&gt;</td></tr><tr><td>Scripts/PianoRushGame.cs:529 / void OfferCharge(int b)</td><td>AddPopupButton(p, RefillCost + &quot; coins&quot;, Coins &gt;= RefillCost ? Cyan : Sub, false, () =&gt;</td></tr><tr><td>Scripts/PianoRushGame.cs:531 / void OfferCharge(int b)</td><td>if (Coins &lt; RefillCost) { Toast(&quot;Not enough coins&quot;, Red, 1.2f); ResumeAfterPopup(wasRunning); return; }</td></tr><tr><td>Scripts/PianoRushGame.cs:535 / void OfferCharge(int b)</td><td>AddPopupButton(p, &quot;No thanks&quot;, Violet, false, () =&gt; ResumeAfterPopup(wasRunning));</td></tr><tr><td>Scripts/PianoRushGame.cs:712 / string PopupTitle()</td><td>return t ? t.GetComponent&lt;Text&gt;().text.Replace(&#x27; &#x27;, &#x27;_&#x27;).Replace(&#x27;\n&#x27;, &#x27;_&#x27;) : &quot;popup&quot;;</td></tr></tbody></table></section><section id="chapter-11"><span class="num">CHAPTER 11</span><h2>Artwork, fonts, sound and licences</h2><p>Replace actual images under <code>Resources/pianorush/Art</code> through Unity while retaining resource basenames, .meta GUIDs, Sprite/UI settings, alpha, pivots and slicing. Procedural fallback graphics in Art/View/Theme code may need separate changes. Keep all supplied font licence notices with their corresponding fonts in Kit/Resources/pianorush/kit/Fonts, and keep applicable TMP notices in HLK editions.</p><p>Effects are the supplied PCM WAV files in Sfx; supplied music, when present, is in Music. HzAudio loads extension-free resource keys. Preserve basenames, verify loop/import settings, and audition your own replacements. A Music toggle alone does not prove a music track is supplied; inspect this actual game folder. Lossless delivery format does not recreate quality absent in an original recording.</p></section><section id="chapter-12"><span class="num">CHAPTER 12</span><h2>Saving, resets and migrations</h2><p>HzSave/PlayerPrefs store local progress, options and helper state. The actual calls below identify this game save keys and defaults; do not rename them during a visual reskin. WebGL persistence belongs to the hosting origin/browser storage, not a cloud account. Clearing site data or changing browser/origin starts separate local progress.</p><p>Test fresh progress, a completed level, helper consumption/refill, sound/music options, focus loss and relaunch. Reset only a dedicated test save. When changing a released schema, level order or key scheme, implement and test migration instead of discarding existing progress.</p><table><thead><tr><th>Actual save source</th><th>Current call</th></tr></thead><tbody><tr><td>Scripts/PianoRushGame.Hud.cs:913 / void RevivePopup()</td><td>if (free) { HzSave.SetString(&quot;pianorush_freerevive&quot;, Today); Revive(); return; }</td></tr><tr><td>Scripts/PianoRushGame.cs:44 / declarations</td><td>int Coins { get =&gt; HzSave.GetInt(&quot;pianorush_coins&quot;, 0); set =&gt; HzSave.SetInt(&quot;pianorush_coins&quot;, Mathf.Max(0, value)); }</td></tr><tr><td>Scripts/PianoRushGame.cs:45 / int Charges(int b) =&gt; HzSave.GetInt(&quot;pianorush_b&quot; + b, 0);</td><td>int Charges(int b) =&gt; HzSave.GetInt(&quot;pianorush_b&quot; + b, 0);</td></tr><tr><td>Scripts/PianoRushGame.cs:46 / void SetCharges(int b, int v) =&gt; HzSave.SetInt(&quot;pianorush_b&quot; + b, Mathf.Max(0, v));</td><td>void SetCharges(int b, int v) =&gt; HzSave.SetInt(&quot;pianorush_b&quot; + b, Mathf.Max(0, v));</td></tr><tr><td>Scripts/PianoRushGame.cs:48 / bool Unlocked(int b) =&gt; HzDev.BoostersUnlocked || Level &gt;= BoostUnlock[b];</td><td>bool TutorialDone { get =&gt; HzSave.GetInt(&quot;pianorush_tut&quot;, 0) == 1; set =&gt; HzSave.SetInt(&quot;pianorush_tut&quot;, value ? 1 : 0); }</td></tr><tr><td>Scripts/PianoRushGame.cs:49 / bool Unlocked(int b) =&gt; HzDev.BoostersUnlocked || Level &gt;= BoostUnlock[b];</td><td>int AdUnlocked { get =&gt; HzSave.GetInt(&quot;pianorush_adunlock&quot;, 0); set =&gt; HzSave.SetInt(&quot;pianorush_adunlock&quot;, value); }</td></tr><tr><td>Scripts/PianoRushGame.cs:50 / int SongStars(int n) =&gt; HzSave.GetInt(&quot;pianorush_stars&quot; + n, 0);</td><td>int SongStars(int n) =&gt; HzSave.GetInt(&quot;pianorush_stars&quot; + n, 0);</td></tr><tr><td>Scripts/PianoRushGame.cs:51 / int SongBest(int n) =&gt; HzSave.GetInt(&quot;pianorush_best&quot; + n, 0);</td><td>int SongBest(int n) =&gt; HzSave.GetInt(&quot;pianorush_best&quot; + n, 0);</td></tr><tr><td>Scripts/PianoRushGame.cs:52 / int SongCrowns(int n) =&gt; HzSave.GetInt(&quot;pianorush_crowns&quot; + n, 0);</td><td>int SongCrowns(int n) =&gt; HzSave.GetInt(&quot;pianorush_crowns&quot; + n, 0);</td></tr><tr><td>Scripts/PianoRushGame.cs:54 / bool SeenMech(string m) =&gt; HzSave.GetInt(&quot;pianorush_mech_&quot; + m, 0) == 1;</td><td>bool SeenMech(string m) =&gt; HzSave.GetInt(&quot;pianorush_mech_&quot; + m, 0) == 1;</td></tr><tr><td>Scripts/PianoRushGame.cs:55 / void SetSeenMech(string m) =&gt; HzSave.SetInt(&quot;pianorush_mech_&quot; + m, 1);</td><td>void SetSeenMech(string m) =&gt; HzSave.SetInt(&quot;pianorush_mech_&quot; + m, 1);</td></tr><tr><td>Scripts/PianoRushGame.cs:58 / void SetSeenMech(string m) =&gt; HzSave.SetInt(&quot;pianorush_mech_&quot; + m, 1);</td><td>bool FreeReviveReady =&gt; HzSave.GetString(&quot;pianorush_freerevive&quot;, &quot;&quot;) != Today;</td></tr><tr><td>Scripts/PianoRushGame.cs:88 / protected override void Build()</td><td>int quick = HzSave.GetInt(&quot;pianorush_quicktest&quot;, 0); // Level Editor &quot;Quick test&quot;</td></tr><tr><td>Scripts/PianoRushGame.cs:89 / protected override void Build()</td><td>if (quick &gt; 0) { HzSave.SetInt(&quot;pianorush_quicktest&quot;, 0); PlaySong(quick, false); return; }</td></tr><tr><td>Scripts/PianoRushGame.cs:131 / void ShowIntro()</td><td>if (!Unlocked(b) || HzSave.GetInt(&quot;pianorush_seen&quot; + b, 0) == 1) continue;</td></tr><tr><td>Scripts/PianoRushGame.cs:132 / void ShowIntro()</td><td>HzSave.SetInt(&quot;pianorush_seen&quot; + b, 1);</td></tr><tr><td>Scripts/PianoRushGame.cs:140 / void ShowIntro()</td><td>if (Unlocked(b) &amp;&amp; HzSave.GetInt(&quot;pianorush_seen&quot; + b, 0) == 1 &amp;&amp; HzSave.GetInt(&quot;pianorush_guided&quot; + b, 0) == 0)</td></tr><tr><td>Scripts/PianoRushGame.cs:366 / public void OnFinish()</td><td>HzSave.SetInt(&quot;pianorush_stars&quot; + song, Mathf.Max(stars, SongStars(song)));</td></tr><tr><td>Scripts/PianoRushGame.cs:368 / public void OnFinish()</td><td>if (best) HzSave.SetInt(&quot;pianorush_best&quot; + song, _sim.Score);</td></tr><tr><td>Scripts/PianoRushGame.cs:391 / void Fail()</td><td>if (_sim.Crowns &gt; SongCrowns(song)) { HzSave.SetInt(&quot;pianorush_crowns&quot; + song, _sim.Crowns); best = true; }</td></tr><tr><td>Scripts/PianoRushGame.cs:397 / void Fail()</td><td>if (_sim.Stars &gt; SongStars(song)) HzSave.SetInt(&quot;pianorush_stars&quot; + song, _sim.Stars);</td></tr><tr><td>Scripts/PianoRushGame.cs:401 / void Fail()</td><td>if (_sim.Score &gt; SongBest(song) &amp;&amp; !_endless) { HzSave.SetInt(&quot;pianorush_best&quot; + song, _sim.Score); best = true; }</td></tr><tr><td>Scripts/PianoRushGame.cs:491 / void OnBooster(int b)</td><td>if (_guideBooster == b) { HzSave.SetInt(&quot;pianorush_guided&quot; + b, 1); _guideBooster = -1; Toast(&quot;Free try! &quot; + BoostDesc[b], Gold, 2.0f, 0.62f); }</td></tr><tr><td>Scripts/PianoRushGame.cs:687 / int Arg(int i, int d) =&gt; p.Length &gt; i &amp;&amp; int.TryParse(p[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) ? v : d;</td><td>for (int b = 0; b &lt; 4; b++) { SetCharges(b, 0); HzSave.SetInt(&quot;pianorush_seen&quot; + b, 0); HzSave.SetInt(&quot;pianorush_guided&quot; + b, 0); }</td></tr><tr><td>Scripts/PianoRushGame.cs:688 / int Arg(int i, int d) =&gt; p.Length &gt; i &amp;&amp; int.TryParse(p[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) ? v : d;</td><td>foreach (var m in new[] { PrMech.Long, PrMech.Double, PrMech.Gold, PrMech.Run, PrMech.HoldTap, PrMech.Tempo }) HzSave.SetInt(&quot;pianorush_mech_&quot; + m, 0);</td></tr><tr><td>Scripts/PianoRushGame.cs:689 / int Arg(int i, int d) =&gt; p.Length &gt; i &amp;&amp; int.TryParse(p[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) ? v : d;</td><td>for (int i = 1; i &lt;= 40; i++) { HzSave.SetInt(&quot;pianorush_stars&quot; + i, 0); HzSave.SetInt(&quot;pianorush_best&quot; + i, 0); HzSave.SetInt(&quot;pianorush_crowns&quot; + i, 0); }</td></tr><tr><td>Scripts/PianoRushGame.cs:690 / int Arg(int i, int d) =&gt; p.Length &gt; i &amp;&amp; int.TryParse(p[i], NumberStyles.Integer, CultureInfo.InvariantCulture, out var v) ? v : d;</td><td>HzSave.SetString(&quot;pianorush_freerevive&quot;, &quot;&quot;);</td></tr></tbody></table></section><section id="chapter-13"><span class="num">CHAPTER 13</span><h2>Backend and advertising configuration</h2><p>Settings asset: <code>Assets/Szekipapa77PianoRush/HyperCasualLiveOpsKit/Resources/HLK/HLKSettings.asset</code>. Shipping HLK defaults are Ads.Mode=0(Dummy) and IAP.Mode=3(Disabled). Retain these clean defaults when evaluating the template. Do not describe simulated banners/interstitials/rewarded callbacks as bundled AdMob or live revenue. To use a real service, install the appropriate external provider into your own project, configure your account/placement IDs, consent and testing, then deliberately select the production provider/mode. Disabled IAP must not be marketed as working real-money purchases.</p><p>Rewarded success, cancellation and failure are distinct; grant an earned reward once only. Test callbacks on supported hardware. A WebGL simulation does not prove native SDK delivery or production account approval. Keep service credentials outside delivered sources. The required game Kit, publisher-owned HyperCasual LiveOpsKit and TextMesh Pro resources are included. Ads ship in Dummy simulation and IAP is Disabled; external provider SDK binaries are excluded. Additional HLK example systems are reference content, not a claim that this game has every backend feature integrated.</p></section><section id="chapter-14"><span class="num">CHAPTER 14</span><h2>Android build, signing and release</h2><ol><li>Install matching Android modules. Run the game Setup menu and select Android. Review Company=Szekipapa77, product title, application identifier <code>com.szekipapa77.pianorush</code>, version/code, orientation, icons, API targets, permissions and signing.</li><li>Use the supplied Build Android menu or a reviewed Build Profile with the Mobile scene. The command writes <code>Builds/Android/pianorush.apk</code>. Require BuildResult.Succeeded and the final actual APK file.</li><li>Use your own keystore for a commercial release; a test/demo signature is not a store release signature. Keep signing secrets outside the delivery.</li><li>Play touch controls, tutorials, helper effects, safe areas, pause/resume, audio, save/relaunch and reward callbacks on supported hardware. A provider-free demo simulates ads; it does not validate a production provider account.</li></ol></section><section id="chapter-15"><span class="num">CHAPTER 15</span><h2>WebGL build and HyperCodeStore hosting</h2><p>Install WebGL Build Support and run Setup. The supplied Build WebGL command includes landscape and portrait scenes; preserve their order and the Kit/mobile query routing when adapting a page template. Scene orientation and outer browser size are separate. Output: <code>Builds/WebGL/pianorush</code>.</p><p>Deploy index.html and all matching loader/framework/data/WASM/StreamingAssets files over HTTP(S), never file://. Match compression, decompression fallback, MIME types and headers. The publisher demo belongs on HyperCodeStore, with the actual build uploaded. Verify a fresh anonymous load, real pointer controls, tutorial/helper effects, audio after interaction, save/reload and phone/desktop sizing. A 200 response alone is not gameplay verification; rebuild/rehost after accepted runtime changes.</p></section><section id="chapter-16"><span class="num">CHAPTER 16</span><h2>Troubleshooting</h2><table><thead><tr><th>Symptom</th><th>Action</th></tr></thead><tbody><tr><td>Compilation fails</td><td>Restore the matching packages and full required Kit/backend; fix the first Console error and avoid overlapping standalone game Kits.</td></tr><tr><td>Pink/invisible rendering</td><td>Run Setup, inspect Graphics and every Quality URP asset, and preserve renderer/profile GUIDs.</td></tr><tr><td>No input</td><td>Enable classic input via Both, focus the canvas and close blocking modals. Use this game actual drag/tap/hold control.</td></tr><tr><td>Tool has no visible effect</td><td>Check unlock/charges and target preconditions; show activation and subsequent effect, not only a button animation.</td></tr><tr><td>Editor changes disappear</td><td>Stop Play, Save explicitly, reopen the bank and select the edited index. Generation may leave unsaved in-memory data.</td></tr><tr><td>Generated level fails</td><td>Review this game schema, solver diagnostics, board/data relationships and range behavior; restore the backup if needed.</td></tr><tr><td>Text reverts</td><td>Edit both construction and refresh assignments from the exact source table.</td></tr><tr><td>Resources missing</td><td>Restore exact basenames/paths, importer settings, licence files and .meta GUIDs.</td></tr><tr><td>No live ads</td><td>The clean buyer excludes provider SDKs. Review actual Dummy/fallback mode and your own installed provider/account configuration.</td></tr><tr><td>Browser fails or progress resets</td><td>Inspect Console/network/compression headers and storage/origin; this is local persistence, not cloud sync.</td></tr></tbody></table><p>After source/data changes, repeat clean import, both scene tests, an early scene replacement, tutorial/ordinary win/retry, all helper effects and a saved-progress relaunch. Preserve owner-lifetime guards on delayed callbacks when extending the game.</p></section><section id="chapter-17"><span class="num">CHAPTER 17</span><h2>Support and release checklist</h2><p>Publisher: Szekipapa77. Support: <a href="mailto:szekipapa77@gmail.com">szekipapa77@gmail.com</a>. Include Piano Rush Tiles, exact Unity version, platform, first Console error and reproduction steps. Never send passwords, tokens or signing secrets.</p><ol><li>Clean-import the standalone project and native package into matching Unity/URP.</li><li>Play both scenes and replace a scene shortly after startup.</li><li>Verify the guided opening, ordinary success/retry, every helper activation/effect and save/relaunch.</li><li>Work through the editor and concrete colour/text recipes in both layouts.</li><li>Rebuild Android/WebGL after accepted changes; test your intended provider setup on supported hardware.</li><li>Retain complete offline HTML/PDF documentation and applicable licences in the main download.</li><li>Verify actual public showcase, HyperCodeStore browser demo, anonymously downloadable APK and documentation links before storefront submission.</li></ol></section><footer>Piano Rush Tiles · Szekipapa77 · Guide revision 2026-11-30</footer></main></html>
