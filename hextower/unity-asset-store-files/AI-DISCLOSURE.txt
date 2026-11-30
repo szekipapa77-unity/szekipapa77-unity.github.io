@@ -1,0 +1,31 @@
+Hex Tower Sort - AI production disclosure
+
+AI-assisted production contributed to portions of the C# gameplay, presentation and HUD code, JSON game data, game-specific authoring/generation tools and advertising integration. Product-specific areas present in this package include hex-column sorting logic, procedural hex meshes, lift/reroll/smash/undo helpers, campaign data and the visual level editor. This is a scope inventory, not a claim that every listed file was generated wholly by one model.
+
+The owner-supplied production declaration records historical Claude / Claude Code assistance. Exact historical tool/model versions and human review history have not been independently established during this publishing pass. OpenAI GPT-based models through OpenAI Codex assisted with current publishing automation, package preparation and documentation/listing corrections. Historical tests and improvements belonging to other games are not claimed for this product.
+
+OpenAI ImageGen was used for the game-specific helper/booster UI artwork identified below, and supplemental marketplace key art. Outputs were selected, resized and imported for the existing helper definitions; this publishing update does not change helper IDs or effects. The owner supplied the tool attribution; this pass verifies the listed shipped paths and references rather than reconstructing the original generation sessions.
+
+Shipped helper/booster illustration inventory:
+- Assets/HexTowerSort/Resources/hextower/Art/booster_lift.png
+- Assets/HexTowerSort/Resources/hextower/Art/booster_reroll.png
+- Assets/HexTowerSort/Resources/hextower/Art/booster_smash.png
+- Assets/HexTowerSort/Resources/hextower/Art/booster_undo.png
+
+Other code/data/media scope: Assets/HexTowerSort/Scripts, Editor and Resources; the required game Kit; and Assets/HexTowerSort/Integrations/Szekipapa77Ads. A file outside the illustration list is not thereby declared entirely handmade or free of AI assistance.
+
+Actual gameplay/editor captures are used as product feature evidence. The separate promotional video uses ElevenLabs-generated Brian narration, sequenced against the gameplay/editor sections. Promotional narration/video files are not included in the Unity asset payload.
+
+Archived preparation QA and clean-import evidence belongs to the upstream handoff. Current validation results are recorded separately by the receiving publisher; this file does not invent model versions, human review, physical-device tests, solution-proof counts or rights-clearance evidence.
+
+See Third-Party Notices.txt in this package for the original-symbol and separately installed dependency information.
+
+2026-11-11 resubmission correction: OpenAI Codex assisted with the explicit third-party EULA carve-out notice and storefront reference, removal of optional-advertising build blockers, and an ad-free gameplay path. That revision retained the original fonts; they have since been removed in the 2026-11-18 correction below. Real-provider rewards still require the provider earned-reward callback. These changes are validated separately in the publishing handoff.
+
+2026-11-18 correction: OpenAI Codex assisted with new original geometric UI-symbol outlines authored directly as polygons/strokes, replacement of the third-party icon font, and use of Unity built-in text fonts. No downloaded/traced font outlines were used to generate SzekiGameSymbols.ttf. Nunito, Lilita One and Material Icons are no longer included. The production pass also updates license/documentation/listing declarations and validates glyph coverage and game UI.
+
+2026-11-18 unrestricted template correction: OpenAI Codex assisted with a local buyer-editable default that makes all helpers available from the first level without charge consumption or mandatory ads, an any-level preview window, cancellable uncapped editor batch counts, and related tests/documentation. Optional gameplay progression is disabled in the shipped settings. No activation, registration, external entitlement or remote service was introduced.
+
+OpenAI Codex assisted with decoupling template gameplay from advertising callbacks, updating the optional provider defaults, and correcting the offline manual and store listing.
+
+OpenAI Codex assisted with per-game namespaces, asset identifiers, resource paths, scene-transition handling and documentation for combining multiple games in one Unity project.

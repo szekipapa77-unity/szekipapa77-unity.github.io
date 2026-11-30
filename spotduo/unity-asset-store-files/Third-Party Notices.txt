@@ -1,0 +1,11 @@
+Difference Duo - Third-Party Notices
+
+This asset is governed by the Unity Asset Store EULA.
+
+No third-party font files or third-party icon artwork are redistributed in this package. Nunito, Lilita One and Material Icons, including their font binaries and associated license copies, have been removed from this revision.
+
+Text uses Unity's built-in LegacyRuntime font through Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"). No copy of that engine-supplied font is included in the asset archive. Its availability is supplied by the installed Unity engine.
+
+SzekiGameSymbols.ttf contains original geometric UI symbols created for this publisher from newly authored polygon/stroke definitions. These original symbols are included under the Asset Store EULA, with no additional attribution requirement. The symbol-source manifest is included with the package.
+
+External dependencies, installed separately (not redistributed here): Universal RP 17.0.4 (com.unity.render-pipelines.universal) and Unity UI 2.0.0 (com.unity.ugui). Their respective package licenses and notices apply to those separately installed Unity packages. Google Mobile Ads and UMP SDKs are optional and not bundled. No provider account or additional purchase is required to use, edit or build the game template.

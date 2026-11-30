@@ -1,0 +1,7 @@
+Bubble Spire - Source format note
+
+The supplied compressed OGG/MP3 audio was decoded into 32-bit floating-point PCM WAV, preserving sample rate, channel count and frame count. This format conversion does not restore information lost during any previous lossy encoding and is not represented as an original uncompressed recording. Where a decoded source peak exceeded the delivery target, a uniform per-clip gain was applied to keep peaks at or below 0.95.
+
+JPEG artwork/documentation images were encoded as PNG without changing the decoded RGB pixels. This is a container/encoding change, not a claim of higher original image quality.
+
+The matching asset GUIDs and extension-free resource keys were preserved. The upstream compressed files remain in the private original handoff and are not duplicated in this Unity submission.
