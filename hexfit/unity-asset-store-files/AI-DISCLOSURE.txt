@@ -1,0 +1,16 @@
+Hex Fit — AI disclosure
+
+OpenAI Codex (GPT-based models) assisted with the Unity Asset Store edition of Hex Fit: updates to the C# gameplay and editor code, separation of the game kit and advertising settings, offline access to Spin, Smoker, Fresh Combs, Drip, original geometric UI symbol integration, and preparation of the package, buyer guide and listing. The game retains its own scenes, board data, helper effects and reskin assets. The publisher's handoff identifies OpenAI ImageGen for the game-specific marketplace icon. The demo video and marketplace artwork are separate promotional materials.
+
+Shipped game-specific PNG inventory (paths identify content, not historical tool provenance):
+Resources/hexfit/Art/bee.png
+Resources/hexfit/Art/bg_land.png
+Resources/hexfit/Art/bg_tall.png
+Resources/hexfit/Art/booster_drip.png
+Resources/hexfit/Art/booster_fresh.png
+Resources/hexfit/Art/booster_smoker.png
+Resources/hexfit/Art/booster_spin.png
+Resources/hexfit/Art/flower.png
+Resources/hexfit/Art/lock.png
+Resources/hexfit/Art/mascot.png
+Resources/hexfit/Art/win_badge.png

@@ -1,0 +1,5 @@
+Key Escape — Third-Party Notices
+
+This asset is governed by the Asset Store EULA. Publisher-authored game code, art, the optional C# advertising adapter and the original SzekiGameSymbols font are part of the asset. The font manifest and source describe the original geometric outlines. The installed Unity engine supplies the LegacyRuntime text font.
+
+External dependencies installed through Unity Package Manager: Universal Render Pipeline 17.0.4 (com.unity.render-pipelines.universal) and Unity UI 2.0.0 (com.unity.ugui), under the Unity Companion License as identified in their respective package license files. Their binaries and sources are distributed by Unity separately. The optional Google Mobile Ads SDK and service are supplied separately by Google under Google's terms. No provider SDK, keys or account are included.

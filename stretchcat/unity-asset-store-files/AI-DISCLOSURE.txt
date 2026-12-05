@@ -1,0 +1,21 @@
+Stretch Cat — AI disclosure
+
+OpenAI Codex (GPT-based models) assisted with the Unity Asset Store edition of Stretch Cat: updates to the C# gameplay and editor code, separation of the game kit and advertising settings, offline access to Undo, Hint, Yarn Drop, Peek, original geometric UI symbol integration, and preparation of the package, buyer guide and listing. The game retains its own scenes, board data, helper effects and reskin assets. The publisher's handoff identifies OpenAI ImageGen for the game-specific marketplace icon. The demo video and marketplace artwork are separate promotional materials.
+
+Shipped game-specific PNG inventory (paths identify content, not historical tool provenance):
+Resources/stretchcat/Art/bg_room.png
+Resources/stretchcat/Art/bg_room_tall.png
+Resources/stretchcat/Art/books.png
+Resources/stretchcat/Art/booster_hint.png
+Resources/stretchcat/Art/booster_peek.png
+Resources/stretchcat/Art/booster_undo.png
+Resources/stretchcat/Art/booster_yarn.png
+Resources/stretchcat/Art/box.png
+Resources/stretchcat/Art/cat_head.png
+Resources/stretchcat/Art/cat_tail.png
+Resources/stretchcat/Art/cushion.png
+Resources/stretchcat/Art/keyart.png
+Resources/stretchcat/Art/lock.png
+Resources/stretchcat/Art/plant.png
+Resources/stretchcat/Art/rug_arrow.png
+Resources/stretchcat/Art/yarn.png

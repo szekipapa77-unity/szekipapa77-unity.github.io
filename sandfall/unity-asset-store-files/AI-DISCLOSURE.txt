@@ -1,0 +1,15 @@
+Sandfall Blocks — AI disclosure
+
+OpenAI Codex (GPT-based models) assisted with the Unity Asset Store edition of Sandfall Blocks: updates to the C# gameplay and editor code, separation of the game kit and advertising settings, offline access to Reroll, Scoop, Rainbow, Undo, original geometric UI symbol integration, and preparation of the package, buyer guide and listing. The game retains its own scenes, board data, helper effects and reskin assets. The publisher's handoff identifies OpenAI ImageGen for the game-specific marketplace icon. The demo video and marketplace artwork are separate promotional materials.
+
+Shipped game-specific PNG inventory (paths identify content, not historical tool provenance):
+Resources/sandfall/Art/bg_desert.png
+Resources/sandfall/Art/bg_desert_tall.png
+Resources/sandfall/Art/booster_rainbow.png
+Resources/sandfall/Art/booster_reroll.png
+Resources/sandfall/Art/booster_scoop.png
+Resources/sandfall/Art/booster_undo.png
+Resources/sandfall/Art/gem.png
+Resources/sandfall/Art/lock.png
+Resources/sandfall/Art/rock.png
+Resources/sandfall/Art/win_badge.png

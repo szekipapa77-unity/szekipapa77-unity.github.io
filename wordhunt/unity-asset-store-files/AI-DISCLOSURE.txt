@@ -1,0 +1,14 @@
+Word Hunt Quest — AI disclosure
+
+OpenAI Codex (GPT-based models) assisted with the Unity Asset Store edition of Word Hunt Quest: updates to the C# gameplay and editor code, separation of the game kit and advertising settings, offline access to Spyglass, Torch, Hourglass, Map, original geometric UI symbol integration, and preparation of the package, buyer guide and listing. The game retains its own scenes, board data, helper effects and reskin assets. The publisher's handoff identifies OpenAI ImageGen for the game-specific marketplace icon. The demo video and marketplace artwork are separate promotional materials.
+
+Shipped game-specific PNG inventory (paths identify content, not historical tool provenance):
+Resources/wordhunt/Art/bg_land.png
+Resources/wordhunt/Art/bg_port.png
+Resources/wordhunt/Art/bonus_gem.png
+Resources/wordhunt/Art/booster_hourglass.png
+Resources/wordhunt/Art/booster_map.png
+Resources/wordhunt/Art/booster_spyglass.png
+Resources/wordhunt/Art/booster_torch.png
+Resources/wordhunt/Art/lock_badge.png
+Resources/wordhunt/Art/win_badge.png

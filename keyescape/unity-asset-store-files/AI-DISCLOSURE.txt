@@ -1,0 +1,15 @@
+Key Escape — AI disclosure
+
+OpenAI Codex (GPT-based models) assisted with the Unity Asset Store edition of Key Escape: updates to the C# gameplay and editor code, separation of the game kit and advertising settings, offline access to Undo, Lantern, Crane, original geometric UI symbol integration, and preparation of the package, buyer guide and listing. The game retains its own scenes, board data, helper effects and reskin assets. The publisher's handoff identifies OpenAI ImageGen for the game-specific marketplace icon. The demo video and marketplace artwork are separate promotional materials.
+
+Shipped game-specific PNG inventory (paths identify content, not historical tool provenance):
+Resources/keyescape/Art/bg_land.png
+Resources/keyescape/Art/bg_tall.png
+Resources/keyescape/Art/bolt.png
+Resources/keyescape/Art/booster_crane.png
+Resources/keyescape/Art/booster_hint.png
+Resources/keyescape/Art/booster_undo.png
+Resources/keyescape/Art/door.png
+Resources/keyescape/Art/key.png
+Resources/keyescape/Art/lock.png
+Resources/keyescape/Art/win_badge.png

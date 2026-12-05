@@ -1,0 +1,11 @@
+Word Hunt Quest — Third-Party Notices
+
+This asset is governed by the Asset Store EULA; however, the following component is governed by the terms indicated below:
+
+ENABLE word list — public domain. Compilers: Alan Beale and M. Cooper. This edition uses a subset of ENABLE for word validation. Its public-domain status permits commercial use, modification and redistribution. The list retains its public-domain status when redistributed. Source declaration: https://github.com/BartMassey/wordlists/blob/main/README-enable2k.txt
+File: Kit/Resources/wordhunt/kit/Words/enable.txt
+The common-word pool is derived from this game's authored themes.
+
+ Publisher-authored game code, art, the optional C# advertising adapter and the original SzekiGameSymbols font are part of the asset. The font manifest and source describe the original geometric outlines. The installed Unity engine supplies the LegacyRuntime text font.
+
+External dependencies installed through Unity Package Manager: Universal Render Pipeline 17.0.4 (com.unity.render-pipelines.universal) and Unity UI 2.0.0 (com.unity.ugui), under the Unity Companion License as identified in their respective package license files. Their binaries and sources are distributed by Unity separately. The optional Google Mobile Ads SDK and service are supplied separately by Google under Google's terms. No provider SDK, keys or account are included.
